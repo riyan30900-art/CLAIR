@@ -2,7 +2,7 @@
 
 **Votre assistant personnel pour résoudre les problèmes du quotidien.**
 
-CLAIR aide chacun à comprendre une situation, l'organiser en dossier, préparer des actions et garder le fil jusqu'à la prochaine étape.
+CLAIR doit aider chacun à comprendre une situation, décider quoi faire, préparer des actions et garder le fil jusqu'à sa résolution. L'espace de suivi reste un outil au service de la personne, pas le centre de l'expérience.
 
 ## Nouvelle orientation produit
 
@@ -12,7 +12,7 @@ CLAIR évolue d'un outil d'orientation vers un copilote personnel du quotidien. 
 
 1. **Comprendre** — recueillir un récit libre et clarifier les faits.
 2. **Analyser** — identifier les informations manquantes, les risques et les options à vérifier.
-3. **Organiser** — transformer une situation en dossier, tâches et échéances.
+3. **Organiser** — conserver les faits utiles, les étapes choisies, les documents et les échéances dans un espace de suivi facultatif.
 4. **Préparer** — préparer des courriers, messages, formulaires et comparatifs.
 5. **Agir** — effectuer certaines tâches uniquement avec l'autorisation explicite de l'utilisateur.
 6. **Suivre** — reprendre le dossier à partir des réponses et événements nouveaux.
@@ -20,9 +20,10 @@ CLAIR évolue d'un outil d'orientation vers un copilote personnel du quotidien. 
 ## État de la version actuelle
 
 Le site contient un prototype front-end responsive avec :
-- création d'un dossier à partir d'un récit libre ;
-- choix facultatif d'un domaine et d'une priorité ;
-- génération d'une première liste générique de tâches ;
+- description libre d'une situation sans catégorie ni niveau de priorité imposés ;
+- aide à commencer lorsque l'utilisateur ne sait pas comment expliquer ;
+- création d'un espace de suivi facultatif ;
+- deux repères génériques et modifiables, clairement non personnalisés ;
 - vue d'ensemble des prochaines étapes, toutes situations confondues ;
 - suivi des tâches depuis le dossier ou la vue d'ensemble ;
 - ajout de notes de suivi ;
@@ -69,10 +70,10 @@ Le prototype reste un site statique HTML/CSS/JavaScript, sans clé API et sans s
 
 ## Prochaines étapes
 
-1. Tester le parcours de création et de suivi sur ordinateur et mobile.
-2. Ajouter un vrai moteur de clarification qui distingue faits, hypothèses et questions ouvertes.
-3. Ajouter un générateur de plans d'action sourcés, avec statut de vérification des sources.
-4. Permettre l'export d'un dossier choisi par l'utilisateur.
+1. Valider le parcours de description libre et d'aide à la formulation sur ordinateur et mobile.
+2. Concevoir un moteur de clarification qui distingue faits, hypothèses et questions ouvertes.
+3. Ajouter un moteur de plans d'action sourcés, avec statut de vérification des sources.
+4. Faire de l'espace de suivi une mémoire utile de la situation, et non une liste artificielle de tâches.
 5. Étudier une synchronisation sécurisée uniquement après définition du modèle de données, des règles de confidentialité et des coûts.
 6. Ajouter des actions externes limitées, révocables et confirmées une par une.
 
