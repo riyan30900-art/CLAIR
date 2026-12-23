@@ -68,8 +68,8 @@ test("un utilisateur peut supprimer un dossier après confirmation", async ({ pa
   await expect(page.locator("#creation-feedback")).toContainText(/supprimé/i);
 });
 
-test("le parcours de création reste utilisable sur un petit écran", async ({ page, isMobile }) => {
-  if (!isMobile) test.skip();
+test("le parcours de création reste utilisable sur un petit écran", async ({ page }) => {
+  if ((page.viewportSize()?.width || 999) > 600) test.skip();
   await expect(page.getByRole("heading", { name: /Qu'aimeriez-vous résoudre/i })).toBeVisible();
   await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("J'ai besoin d'aide pour planifier mes démarches.");
   await page.getByRole("button", { name: /Créer mon dossier/i }).click();
