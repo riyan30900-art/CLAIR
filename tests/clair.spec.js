@@ -108,7 +108,7 @@ test("les prochaines étapes regroupent les tâches de tous les dossiers", async
   const firstTask = page.locator(".task-overview-row").first();
   await expect(firstTask).toBeVisible();
   await expect(page.locator("#task-count")).toHaveText("5 étapes");
-  await firstTask.locator('input[type="checkbox"]').check();
+  await firstTask.locator('input[type="checkbox"]').click();
   await expect(page.locator("#task-count")).toHaveText("4 étapes");
 });
 
