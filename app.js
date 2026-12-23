@@ -117,7 +117,7 @@ function openDossier(id) {
   const completed = tasks.filter(task => task.done).length;
   dialogContent.innerHTML = `
     <div class="dialog-kicker">MON DOSSIER CLAIR</div>
-    <h2>${escapeHtml(dossier.title)}</h2>
+    <h2 id="dossier-dialog-title">${escapeHtml(dossier.title)}</h2>
     <div class="dialog-meta">${escapeHtml(dossier.domain)} · Créé le ${new Date(dossier.createdAt).toLocaleDateString("fr-FR")}</div>
     <h3>Votre situation</h3><p class="dialog-description">${escapeHtml(dossier.description)}</p>
     <h3>Prochaines étapes <span class="task-counter">${completed}/${tasks.length}</span></h3>
