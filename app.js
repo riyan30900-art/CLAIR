@@ -10,6 +10,8 @@ const priorityInput = document.querySelector("#dossier-priority");
 const saveLocalInput = document.querySelector("#save-local");
 const dossierList = document.querySelector("#dossier-list");
 const dossierCount = document.querySelector("#dossier-count");
+const taskOverview = document.querySelector("#task-overview-list");
+const taskCount = document.querySelector("#task-count");
 const feedback = document.querySelector("#creation-feedback");
 const dialog = document.querySelector("#dossier-dialog");
 const dialogContent = document.querySelector("#dialog-content");
@@ -47,8 +49,27 @@ function updateCount() {
   const count = dossiers.length;
   dossierCount.textContent = count + (count > 1 ? " dossiers" : " dossier");
 }
+
+function renderTasksOverview() {
+  const pending = [];
+  dossiers.forEach(dossier => (dossier.tasks || []).forEach((task, index) => {
+    if (!task.done) pending.push({ dossier, task, index });
+  }));
+  taskCount.textContent = pending.length + (pending.length > 1 ? " étapes" : " étape");
+  if (!pending.length) {
+    taskOverview.innerHTML = '<div class="empty-state"><span>✓</span><b>Rien à faire pour le moment.</b><p>Les étapes de vos dossiers apparaîtront ici.</p></div>';
+    return;
+  }
+  taskOverview.innerHTML = pending.map(item =>
+    '<article class="task-overview-row">' +
+      '<label class="task-overview-check"><input type="checkbox" data-complete-task data-dossier-id="' + escapeHtml(item.dossier.id) + '" data-task-index="' + item.index + '"><span>' + escapeHtml(item.task.text) + '</span></label>' +
+      '<div class="task-overview-meta"><span>' + escapeHtml(item.dossier.title) + '</span><button type="button" class="small-text" data-open-task="' + escapeHtml(item.dossier.id) + '">Voir le dossier →</button></div>' +
+    '</article>'
+  ).join("");
+}
 function renderDossiers() {
   updateCount();
+  renderTasksOverview();
   if (!dossiers.length) {
     dossierList.innerHTML = '<div class="empty-state"><span>◎</span><b>Votre espace est prêt.</b><p>Créez un premier dossier pour retrouver ici vos situations et leurs prochaines étapes.</p></div>';
     return;
@@ -204,6 +225,21 @@ function deleteDossier(id) {
   feedback.textContent = "Le dossier a été supprimé de cet espace.";
 }
 form.addEventListener("submit", createDossier);
+
+taskOverview.addEventListener("change", event => {
+  const checkbox = event.target.closest("[data-complete-task]");
+  if (!checkbox) return;
+  const dossier = dossiers.find(item => item.id === checkbox.dataset.dossierId);
+  const task = dossier && dossier.tasks[Number(checkbox.dataset.taskIndex)];
+  if (!task) return;
+  task.done = checkbox.checked;
+  persistIfAllowed();
+  renderDossiers();
+});
+taskOverview.addEventListener("click", event => {
+  const button = event.target.closest("[data-open-task]");
+  if (button) openDossier(button.dataset.openTask);
+});
 dossierList.addEventListener("click", event => {
   const openButton = event.target.closest("[data-open]");
   const deleteButton = event.target.closest("[data-delete]");
