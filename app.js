@@ -105,6 +105,44 @@ function scoreDomain(text) {
   }
   return bestScore >= 1 ? best : null;
 }
+function goBack() {
+  if (stage === "urgency") {
+    stage = "details";
+    showFreeQuestion("Modifiez votre description si nécessaire.", "Vous pouvez corriger ou compléter votre réponse précédente.", value => {
+      pendingDetails = value;
+      askUrgency();
+    });
+  } else if (stage === "details") {
+    stage = "issue";
+    showChoices(domains[currentDomain].question, "Vous pouvez modifier le type de problème.", domains[currentDomain].options, issue => {
+      selectedIssue = issue;
+      stage = "details";
+      showFreeQuestion("Pouvez-vous me raconter un peu ce qui s'est passé ?", "Vous pouvez corriger ou compléter votre réponse.", value => {
+        pendingDetails = value;
+        askUrgency();
+      });
+    });
+  } else if (stage === "issue") {
+    stage = "domain";
+    showChoices("Souhaitez-vous changer de domaine ?", "Choisissez le domaine qui correspond le mieux à votre situation.", ["Logement","Travail","Banque","Assurance","Administratif","Consommation"], chooseDomain);
+  }
+}
+function addNavigationControls(container) {
+  if (!currentDomain || !["issue","details","urgency"].includes(stage)) return;
+  const nav = document.createElement("div");
+  nav.className = "guided-navigation";
+  const back = document.createElement("button");
+  back.type = "button"; back.className = "text-button"; back.textContent = "← Corriger ma réponse précédente";
+  back.addEventListener("click", goBack);
+  const change = document.createElement("button");
+  change.type = "button"; change.className = "text-button"; change.textContent = "Changer de sujet";
+  change.addEventListener("click", () => {
+    stage = "domain";
+    showChoices("De quel domaine souhaitez-vous parler ?", "Votre conversation précédente reste visible.", ["Logement","Travail","Banque","Assurance","Administratif","Consommation"], chooseDomain);
+  });
+  nav.append(back,change);
+  container.append(nav);
+}
 function showChoices(title, help, options, callback) {
   guidedBox.replaceChildren();
   guidedBox.hidden = false;
@@ -120,7 +158,7 @@ function showChoices(title, help, options, callback) {
   const skip = document.createElement("button");
   skip.type = "button"; skip.className = "text-button"; skip.textContent = "Je ne sais pas / passer";
   skip.addEventListener("click", () => { guidedBox.hidden = true; callback("Je ne sais pas"); });
-  guidedBox.append(heading,note,choices,skip);
+  guidedBox.append(heading,note,choices,skip);\n  addNavigationControls(guidedBox);
 }
 function showFreeQuestion(title, help, callback) {
   guidedBox.replaceChildren(); guidedBox.hidden = false;
@@ -132,7 +170,7 @@ function showFreeQuestion(title, help, callback) {
   next.addEventListener("click", () => { const value = area.value.trim(); if (!value) { area.focus(); return; } guidedBox.hidden = true; callback(value); });
   const skip = document.createElement("button"); skip.type = "button"; skip.className = "text-button"; skip.textContent = "Je ne sais pas / passer";
   skip.addEventListener("click", () => { guidedBox.hidden = true; callback("Je ne sais pas"); });
-  guidedBox.append(heading,note,area,next,skip);
+  guidedBox.append(heading,note,area,next,skip);\n  addNavigationControls(guidedBox);
 }
 function isUrgent(text) {
   return /(danger immédiat|me menace|violence|frappe|agression|suicide|me faire du mal|urgence médicale|expulsion demain|expulsé demain|coupure aujourd'hui|fraude en cours|carte utilisée maintenant)/i.test(text);
