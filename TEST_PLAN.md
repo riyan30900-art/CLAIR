@@ -66,3 +66,16 @@ Aucun lancement public tant que :
 - les sauvegardes et la restauration n'ont pas été testées ;
 - les coûts et limites d'usage ne sont pas compris ;
 - un mécanisme de désactivation et de retour arrière n'existe pas.
+
+## 7. Tests spécifiques au dialogue guidé
+
+- L'utilisateur peut démarrer le parcours sans écrire de description.
+- Les formulations « je ne sais pas », « ça ne va pas » ou « j'ai un problème » ne provoquent ni reproche ni conclusion automatique.
+- Chaque étape pose une seule question.
+- Les réponses peuvent être choisies ou rédigées librement lorsque cela est prévu.
+- L'utilisateur peut passer une question sans être bloqué.
+- L'utilisateur peut revenir à la question précédente.
+- Le résumé reprend les réponses sans les transformer en faits vérifiés.
+- L'interface précise que le prototype ne dispose pas encore d'une IA et ne réalise pas d'analyse personnalisée.
+- Une mention d'urgence doit conduire, dans la future version IA, à une vérification prioritaire et non à un questionnaire prolongé.
+- Les réponses contenant des données personnelles ne doivent pas être publiées ni réutilisées pour entraîner la base documentaire.
