@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8f6">
-  <meta name="description" content="CLAIR vous aide à comprendre vos problèmes du quotidien, identifier vos options et trouver le bon interlocuteur.">
-  <title>CLAIR — Un problème ? On vous aide à y voir clair.</title>
+  <meta name="description" content="CLAIR est votre assistant personnel pour organiser et résoudre les problèmes du quotidien, étape par étape.">
+  <title>CLAIR — Votre copilote du quotidien</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,83 +16,102 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="CLAIR, accueil"><span class="brand-mark">c.</span><span>CLAIR</span></a>
     <nav aria-label="Navigation principale">
-      <a href="#comment">Comment ça marche</a>
-      <a href="#domaines">Les domaines</a>
+      <a href="#fonctionnement">Comment ça marche</a>
+      <a href="#espaces">Ce que je peux faire</a>
+      <a href="#mes-dossiers">Mes dossiers</a>
     </nav>
-    <a class="top-cta" href="#assistant">Poser une question <span aria-hidden="true">↗</span></a>
+    <a class="top-cta" href="#nouveau-dossier">Créer un dossier <span aria-hidden="true">↗</span></a>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero new-hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> LE BON REPÈRE, AU BON MOMENT</div>
-        <h1>Un problème ?<br><span>On vous aide à</span><br><em>y voir clair.</em></h1>
-        <p class="hero-lead">Un courrier incompréhensible, un souci au travail, un litige avec votre assurance… Expliquez-nous ce qui vous arrive. On vous aide à comprendre la situation et à trouver la prochaine étape.</p>
-        <a class="primary-button" href="#assistant">Décrire mon problème <span>→</span></a>
-        <div class="trust-note"><span class="shield">✓</span> Des explications claires. Des démarches concrètes. Sans jugement.</div>
+        <div class="eyebrow"><span class="pulse"></span> VOTRE COPILOTE DU QUOTIDIEN</div>
+        <h1>Un problème ?<br><span>On avance</span><br><em>ensemble.</em></h1>
+        <p class="hero-lead">Une démarche, un imprévu, une décision difficile ou une tâche qui s'accumule ? Racontez ce qui se passe. CLAIR vous aide à comprendre, organiser et préparer les prochaines actions.</p>
+        <a class="primary-button" href="#nouveau-dossier">Commencer maintenant <span>→</span></a>
+        <div class="trust-note"><span class="shield">✓</span> Vous gardez le contrôle. Aucune action externe sans votre accord.</div>
       </div>
-      <div class="hero-visual" aria-label="Illustration d'un accompagnement étape par étape">
+      <div class="hero-visual" aria-label="Illustration de l'accompagnement CLAIR">
         <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-        <div class="visual-core"><span class="core-star">✳</span><strong>CLAIR</strong><small>On fait le point.</small></div>
-        <div class="float-card card-top"><span class="mini-icon mint">✓</span><div><b>Comprendre</b><small>Ce qui se passe</small></div></div>
-        <div class="float-card card-right"><span class="mini-icon lavender">↗</span><div><b>Avancer</b><small>La bonne démarche</small></div></div>
-        <div class="float-card card-bottom"><span class="mini-icon peach">◎</span><div><b>S'orienter</b><small>Le bon interlocuteur</small></div></div>
+        <div class="visual-core"><span class="core-star">✳</span><strong>CLAIR</strong><small>On avance ensemble.</small></div>
+        <div class="float-card card-top"><span class="mini-icon mint">✓</span><div><b>Comprendre</b><small>Votre situation</small></div></div>
+        <div class="float-card card-right"><span class="mini-icon lavender">↗</span><div><b>Organiser</b><small>Les prochaines étapes</small></div></div>
+        <div class="float-card card-bottom"><span class="mini-icon peach">◎</span><div><b>Agir</b><small>Avec votre accord</small></div></div>
         <span class="spark spark-a">✳</span><span class="spark spark-b">·</span><span class="spark spark-c">✧</span>
       </div>
     </section>
 
-    <section class="assistant-section" id="assistant">
-      <div class="section-kicker">ON COMMENCE ICI</div>
+    <section class="workspace-section" id="nouveau-dossier">
+      <div class="section-kicker">VOTRE ESPACE PERSONNEL</div>
       <div class="assistant-heading">
-        <div><h2>Qu'est-ce qui vous arrive ?</h2><p>Quelques mots suffisent. CLAIR vous guide avec des questions simples, sans jugement.</p></div>
+        <div><h2>Qu'aimeriez-vous résoudre ?</h2><p>Vous n'avez pas besoin de savoir par où commencer. Expliquez simplement la situation.</p></div>
         <span class="step-tag">01 <i>/ 03</i></span>
       </div>
-      <div class="assistant-panel">
-        <div class="assistant-intro"><div class="assistant-avatar">c.</div><div><b>Votre espace CLAIR</b><small>Je vous aide à trouver le bon point de départ.</small></div><span class="online-dot"></span></div>
-        <div class="uncertain-entry"><span class="uncertain-icon">✳</span><div><b>Difficile de mettre des mots sur votre problème ?</b><small>Ce n'est pas grave. Je peux vous poser quelques questions simples pour comprendre avec vous.</small></div><button id="guided-start" type="button">Aidez-moi à expliquer <span>→</span></button></div>
-        <label class="sr-only" for="problem">Décrivez votre problème</label>
-        <textarea id="problem" rows="3" placeholder="Ex. : Mon propriétaire ne veut pas me rendre ma caution…"></textarea>
-        <div class="input-bottom"><span>Vos réponses restent dans cette page : elles ne sont pas envoyées à un service IA. Évitez tout de même les données personnelles.</span><button id="send" class="send-button">Faire le point <span>→</span></button></div>
-        <div id="guided-dialogue" class="guided-dialogue" aria-live="polite" hidden></div><div id="response" class="response" aria-live="polite" hidden></div>
+      <div class="workspace-grid">
+        <form class="create-panel" id="dossier-form">
+          <label for="dossier-title">Donnez un titre à votre situation <span>(facultatif)</span></label>
+          <input id="dossier-title" maxlength="80" placeholder="Ex. : Organiser mon déménagement">
+          <label for="dossier-description">Racontez-nous ce qui se passe</label>
+          <textarea id="dossier-description" rows="5" required placeholder="Écrivez comme vous le feriez à un proche. Même si votre histoire est désordonnée, ce n'est pas grave…"></textarea>
+          <div class="form-pair">
+            <div><label for="dossier-domain">Le sujet principal</label><select id="dossier-domain"><option value="À déterminer">Je ne sais pas encore</option><option>Vie quotidienne</option><option>Travail et carrière</option><option>Argent et contrats</option><option>Famille et entourage</option><option>Démarches administratives</option><option>Projets et décisions</option><option>Autre</option></select></div>
+            <div><label for="dossier-priority">Quand faut-il agir ?</label><select id="dossier-priority"><option value="À déterminer">Je ne sais pas</option><option value="Dès que possible">Dès que possible</option><option value="Cette semaine">Cette semaine</option><option value="Pas de date précise">Pas de date précise</option></select></div>
+          </div>
+          <label class="consent-row"><input id="save-local" type="checkbox"><span><b>Enregistrer ce dossier sur cet appareil</b><small>Facultatif. Il restera dans ce navigateur jusqu'à sa suppression. Ne cochez pas cette case sur un appareil partagé.</small></span></label>
+          <button class="primary-button form-submit" type="submit">Créer mon dossier <span>→</span></button>
+          <p class="privacy-note">Prototype : vos informations ne sont pas envoyées à une IA ni à un serveur par cette page. Si vous choisissez l'enregistrement, elles sont conservées dans le stockage local de votre navigateur. Évitez les mots de passe, coordonnées bancaires et données médicales détaillées.</p>
+        </form>
+        <aside class="workspace-aside">
+          <div class="aside-mark">✳</div>
+          <h3>Vous ne savez pas comment expliquer ?</h3>
+          <p>Commencez par répondre à une seule question : qu'est-ce qui s'est passé en dernier ? Nous pourrons clarifier le reste ensuite.</p>
+          <div class="aside-tip"><b>Pas besoin de jargon.</b><span>Un récit avec des oublis, des dates approximatives ou des émotions est un bon point de départ.</span></div>
+        </aside>
       </div>
-      <div class="quick-label">OU CHOISISSEZ UN DOMAINE</div>
-      <div class="quick-domains">
-        <button class="domain-chip" data-topic="Logement"><span>⌂</span> Logement</button>
-        <button class="domain-chip" data-topic="Travail"><span>▤</span> Travail</button>
-        <button class="domain-chip" data-topic="Banque"><span>◈</span> Banque</button>
-        <button class="domain-chip" data-topic="Assurance"><span>◇</span> Assurance</button>
-        <button class="domain-chip" data-topic="Administratif"><span>▧</span> Administratif</button>
-        <button class="domain-chip" data-topic="Consommation"><span>◎</span> Consommation</button>
+      <div id="creation-feedback" class="creation-feedback" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="dossiers-section" id="mes-dossiers">
+      <div class="section-kicker">GARDER LE FIL</div>
+      <div class="section-title-row"><div><h2>Mes dossiers</h2><p>Retrouvez les situations que vous avez commencé à organiser sur cet appareil.</p></div><span class="count-pill" id="dossier-count">0 dossier</span></div>
+      <div id="dossier-list" class="dossier-list">
+        <div class="empty-state"><span>◎</span><b>Votre espace est prêt.</b><p>Créez un premier dossier pour retrouver ici vos situations et leurs prochaines étapes.</p></div>
       </div>
     </section>
 
-    <section class="how-section" id="comment">
-      <div class="section-kicker">SIMPLE COMME BONJOUR</div>
-      <h2>Trois étapes pour<br>reprendre la main.</h2>
+    <section class="how-section" id="fonctionnement">
+      <div class="section-kicker">UN ASSISTANT QUI VOUS FAIT AVANCER</div>
+      <h2>De la situation<br>à l'action concrète.</h2>
       <div class="steps-grid">
-        <article class="step-card"><span class="step-number">01</span><div class="step-illustration lilac">✎</div><h3>Vous expliquez</h3><p>Racontez la situation avec vos mots ou partagez les éléments utiles, sans jargon.</p></article>
-        <article class="step-card"><span class="step-number">02</span><div class="step-illustration green">⌕</div><h3>On fait le point</h3><p>CLAIR vous aide à comprendre les enjeux, les délais éventuels et les options possibles.</p></article>
-        <article class="step-card"><span class="step-number">03</span><div class="step-illustration orange">➜</div><h3>Vous avancez</h3><p>Vous repartez avec des prochaines étapes et les bons interlocuteurs à contacter.</p></article>
+        <article class="step-card"><span class="step-number">01</span><div class="step-illustration lilac">✎</div><h3>Vous racontez</h3><p>Expliquez ce qui se passe avec vos mots. CLAIR vous aide à clarifier les éléments utiles.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-illustration green">⌕</div><h3>On organise</h3><p>Votre situation devient un dossier avec des objectifs, des tâches et des informations à vérifier.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-illustration orange">➜</div><h3>Vous décidez</h3><p>CLAIR prépare les prochaines actions. Rien n'est envoyé ou réalisé à l'extérieur sans votre autorisation.</p></article>
       </div>
     </section>
 
-    <section class="domains-section" id="domaines">
-      <div><div class="section-kicker">TOUS LES JOURS, DES SITUATIONS CONCRÈTES</div><h2>Un peu plus de clarté,<br>dans tous les domaines.</h2></div>
-      <p>La vie quotidienne soulève parfois des questions compliquées. CLAIR vous aide à trouver le bon point de départ.</p>
+    <section class="domains-section" id="espaces">
+      <div><div class="section-kicker">UN SEUL ESPACE, PLUSIEURS SUJETS</div><h2>La vie ne rentre pas<br>dans une seule case.</h2></div>
+      <p>CLAIR a vocation à vous accompagner dans les sujets qui composent la vie quotidienne, sans vous obliger à connaître la bonne catégorie.</p>
       <div class="domain-grid">
-        <button data-topic="Logement" class="domain-tile"><span>⌂</span><b>Logement</b><small>Bail, loyer, caution, voisinage</small><i>↗</i></button>
-        <button data-topic="Travail" class="domain-tile"><span>▤</span><b>Travail</b><small>Contrat, salaire, horaires, rupture</small><i>↗</i></button>
-        <button data-topic="Banque" class="domain-tile"><span>◈</span><b>Banque</b><small>Compte, frais, paiement, crédit</small><i>↗</i></button>
-        <button data-topic="Assurance" class="domain-tile"><span>◇</span><b>Assurance</b><small>Sinistre, indemnisation, résiliation</small><i>↗</i></button>
-        <button data-topic="Administratif" class="domain-tile"><span>▧</span><b>Administratif</b><small>Courriers, droits, démarches</small><i>↗</i></button>
-        <button data-topic="Consommation" class="domain-tile"><span>◎</span><b>Consommation</b><small>Achat, livraison, abonnement, litige</small><i>↗</i></button>
+        <div class="domain-tile"><span>⌂</span><b>Vie quotidienne</b><small>Logement, déménagement, réparations</small></div>
+        <div class="domain-tile"><span>▤</span><b>Travail et carrière</b><small>Emploi, organisation, évolution</small></div>
+        <div class="domain-tile"><span>◈</span><b>Argent et contrats</b><small>Factures, assurances, abonnements</small></div>
+        <div class="domain-tile"><span>◇</span><b>Famille et entourage</b><small>Organisation, proches, responsabilités</small></div>
+        <div class="domain-tile"><span>▧</span><b>Démarches</b><small>Documents, organismes, échéances</small></div>
+        <div class="domain-tile"><span>◎</span><b>Projets et décisions</b><small>Choix, planification, imprévus</small></div>
       </div>
     </section>
 
     <section class="closing">
-      <div class="closing-symbol">✳</div><h2>Vous n'avez pas à<br>tout démêler seul.</h2><p>Commencez par nous raconter. On avance étape par étape.</p><a href="#assistant" class="primary-button">Faire le premier pas <span>→</span></a>
+      <div class="closing-symbol">✳</div><h2>Vous n'avez pas<br>à tout gérer seul.</h2><p>Un problème à la fois. Une prochaine étape à la fois.</p><a href="#nouveau-dossier" class="primary-button">Créer mon premier dossier <span>→</span></a>
     </section>
   </main>
-  <footer><a class="brand" href="#"><span class="brand-mark">c.</span><span>CLAIR</span></a><span>Comprenez. Décidez. Avancez.</span><span>© 2026 CLAIR · Prototype en construction</span></footer>
+  <footer><a class="brand" href="#"><span class="brand-mark">c.</span><span>CLAIR</span></a><span>Votre copilote du quotidien.</span><span>© 2026 CLAIR · Prototype en construction</span></footer>
+
+  <dialog id="dossier-dialog" class="dossier-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Fermer">×</button></form>
+    <div id="dialog-content"></div>
+  </dialog>
 </body>
 </html>
