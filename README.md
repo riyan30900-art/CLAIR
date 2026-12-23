@@ -2,41 +2,43 @@
 
 **Un problème ? On vous aide à y voir clair.**
 
-CLAIR est un projet d'assistant grand public qui aide à comprendre les problèmes du quotidien, identifier les premières démarches utiles et trouver le bon interlocuteur.
+CLAIR est un projet d'assistant grand public qui aide à comprendre les problèmes du quotidien, identifier les prochaines démarches utiles et trouver le bon interlocuteur.
 
-## Première version
+**Signature :** Comprenez. Décidez. Avancez.
 
-Cette première version est un prototype front-end responsive, sans compte utilisateur ni serveur :
+## État du projet
 
-- Page d'accueil et présentation de la promesse CLAIR.
-- Champ libre pour décrire une situation.
-- Premières pistes d'orientation pour six domaines : logement, travail, banque, assurance, administratif et consommation.
-- Navigation vers les domaines et interface adaptée aux mobiles.
+Le dépôt contient actuellement un prototype front-end responsive, sans serveur ni IA connectée. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
 
-## Lancer le projet
+Le projet est en phase de cadrage et de construction. Il n'est pas encore prêt pour un lancement public.
 
-Aucune installation n'est nécessaire. Ouvrez simplement `index.html` dans un navigateur.
+## Documentation du projet
 
-## Structure
+- [Cahier des charges produit](PRODUCT_SPEC.md) — objectifs, fonctionnalités et format des réponses.
+- [Parcours utilisateurs](USER_FLOWS.md) — dialogue, clarification et gestion des urgences.
+- [Sécurité, confidentialité et confiance](SAFETY_AND_TRUST.md) — règles de fiabilité, données personnelles et apprentissage contrôlé.
+- [Feuille de route technique](TECHNICAL_ROADMAP.md) — étapes d'architecture et décisions encore ouvertes.
+- [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
+
+## Lancer le prototype actuel
+
+Aucune installation n'est nécessaire : ouvrez simplement `index.html` dans un navigateur.
+
+## Structure actuelle
 
 - `index.html` — structure et contenu de la page.
 - `styles.css` — identité visuelle et mise en page responsive.
 - `app.js` — interactions du prototype et premières règles d'orientation.
 
-## Feuille de route
+## Principes de développement
 
-1. Valider l'expérience utilisateur et les parcours principaux.
-2. Construire un véritable moteur conversationnel avec réponses contextualisées et sources officielles.
-3. Ajouter une base de connaissances vérifiée, les délais et les recours par situation.
-4. Mettre en place un backend sécurisé, la gestion des documents et la protection des données.
-5. Ajouter des tests automatisés et préparer le déploiement.
+- Pas d'achat de domaine ni d'hébergement avant la préparation du lancement.
+- Pas de clé API ou de secret dans le code public.
+- Pas d'apprentissage automatique à partir de conversations brutes.
+- Les informations sensibles doivent être sourcées, datées et vérifiées.
+- Les retours utilisateurs servent à détecter les erreurs, pas à établir seuls une vérité.
+- Aucun lancement public avant les tests, les vérifications de sécurité et la préparation de la confidentialité.
 
-## Important
+## Avertissement
 
-Le prototype actuel fournit uniquement des pistes générales de démonstration. Il ne remplace pas un professionnel, une administration ou un conseil juridique personnalisé. Les informations devront être vérifiées et sourcées avant toute mise en production.
-
-## Identité
-
-- Nom : CLAIR
-- Signature : Comprenez. Décidez. Avancez.
-- Promesse : expliquer ce qui se passe, quoi faire ensuite et qui contacter.
+Le prototype actuel fournit uniquement des pistes générales de démonstration. Il ne remplace pas un professionnel, une administration, un service d'urgence ou un conseil juridique personnalisé. Les informations devront être vérifiées et sourcées avant toute mise en production.
