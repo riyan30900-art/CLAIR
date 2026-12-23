@@ -176,7 +176,7 @@ function finishDomain(details, urgency) {
   const d = domains[currentDomain];
   const urgent = urgency.startsWith("Oui");
   const summary = "Voici ce que j'ai compris : vous évoquez un problème concernant " + d.label.toLowerCase() + " (" + selectedIssue.toLowerCase() + "). Vous expliquez : « " + details + " ». " + (urgency === "Je ne sais pas" ? "Le caractère urgent reste à vérifier. " : urgency + ". ");
-  addMessage("assistant", summary + "\n\n" + d.intro + "\n\n" + d.next + (urgent ? "\n\nComme vous signalez une échéance ou une aggravation, faites vérifier rapidement votre situation par un interlocuteur humain compétent. Je ne peux pas calculer un délai sans connaître le document et les faits exacts." : "") + "\n\n**Limite importante :** cette première orientation repose sur vos réponses et ne constitue pas une vérification juridique personnalisée. Les règles et délais précis doivent être contrôlés à partir de votre situation et des sources officielles.", d.sources);
+  addMessage("assistant", summary + "\n\n" + d.intro + "\n\n" + d.next + (urgent ? "\n\nComme vous signalez une échéance ou une aggravation, faites vérifier rapidement votre situation par un interlocuteur humain compétent. Je ne peux pas calculer un délai sans connaître le document et les faits exacts." : "") + "\n\nLimite importante : cette première orientation repose sur vos réponses et ne constitue pas une vérification juridique personnalisée. Les règles et délais précis doivent être contrôlés à partir de votre situation et des sources officielles.", d.sources);
   stage = "start";
   currentDomain = null;
 }
