@@ -9,6 +9,7 @@ CLAIR s'adresse à toute personne qui rencontre une difficulté pratique, admini
 
 Principes non négociables :
 - langage simple, calme, respectueux et sans jugement ;
+- ne jamais faire peser sur l'utilisateur la responsabilité de savoir nommer ou catégoriser son problème ;
 - réponses concrètes, structurées et adaptées au contexte ;
 - transparence sur les limites et le degré de certitude ;
 - priorité à la sécurité des personnes et au respect des délais ;
@@ -17,12 +18,13 @@ Principes non négociables :
 
 ## 2. Parcours principal
 
-1. **Décrire** : l'utilisateur explique librement sa situation ou choisit un domaine.
-2. **Comprendre** : CLAIR reformule les faits et identifie les informations manquantes.
-3. **Préciser** : l'assistant pose une question à la fois, uniquement si la réponse change réellement l'orientation.
-4. **Orienter** : il présente les démarches possibles, les interlocuteurs et les pièces utiles.
-5. **Agir** : il propose une liste d'étapes concrètes et, lorsque pertinent, un modèle de courrier à relire.
-6. **Vérifier** : il invite l'utilisateur à confirmer les éléments importants et à consulter les sources citées.
+1. **Commencer où en est la personne** : elle peut décrire clairement le problème, raconter un événement dans le désordre, exprimer une inquiétude ou dire qu'elle ne sait pas comment expliquer.
+2. **Aider à raconter** : si le problème est flou, CLAIR propose des amorces simples (« Que s'est-il passé ? », « Qu'est-ce qui vous inquiète ? », « Quel est le dernier événement ? ») au lieu d'exiger une description précise.
+3. **Comprendre sans présumer** : CLAIR reformule les faits, sépare les faits des suppositions et identifie les informations manquantes.
+4. **Préciser progressivement** : l'assistant pose une question à la fois, concrète et facile à comprendre, uniquement si la réponse change réellement l'orientation. « Je ne sais pas » doit rester une réponse acceptable.
+5. **Orienter** : il présente les démarches possibles, les interlocuteurs et les pièces utiles.
+6. **Agir** : il propose une liste d'étapes concrètes et, lorsque pertinent, un modèle de courrier à relire.
+7. **Vérifier** : il invite l'utilisateur à confirmer ou corriger le résumé et à consulter les sources citées.
 
 ## 3. Domaines initiaux
 
@@ -39,9 +41,12 @@ Les catégories sont un point de départ, pas une limite : une situation peut re
 
 ### Version publique initiale
 - accueil expliquant clairement le service et ses limites ;
-- champ de description libre et choix de domaine ;
-- conversation guidée avec questions courtes ;
-- résumé de la situation que l'utilisateur peut corriger ;
+- champ de description libre qui accepte aussi les formulations vagues ou hésitantes ;
+- possibilité explicite de dire « Je ne sais pas comment expliquer » ou « Je ne sais pas » ;
+- amorces de conversation simples pour aider à raconter les faits sans jargon ni formulaire imposé ;
+- conversation guidée avec questions courtes, concrètes et posées une par une ;
+- possibilité de répondre partiellement, de passer une question ou de revenir sur un élément ;
+- résumé progressif de la situation que l'utilisateur peut corriger ;
 - plan d'action hiérarchisé : maintenant, ensuite, si le problème persiste ;
 - interlocuteurs adaptés avec coordonnées et liens officiels vérifiés ;
 - sources et date de dernière vérification visibles ;
