@@ -31,7 +31,7 @@ Le projet reste un prototype. Les fiches documentaires du dépôt sont en cours 
 
 - [Dépôt de garantie non restitué](knowledge/cards/logement/depot-de-garantie-non-restitue.md)
 - [Salaire impayé ou versé en retard](knowledge/cards/travail/salaire-impaye-ou-en-retard.md)
-- [Produit défectueux et garantie légale de conformité](knowledge/cards/consommation/produit-defectueux-garantie-conformite.md)
+- [Produit défectueux et garantie légale de conformité](knowledge/cards/consommation/produit-defectueux-garantie-conformite.md)\n- [Paiement par carte non autorisé](knowledge/cards/banque/fraude-carte-bancaire-operation-non-autorisee.md)\n- [Désaccord avec une assurance habitation](knowledge/cards/assurance/desaccord-refus-indemnisation-assurance-habitation.md)\n- [Contester une décision administrative](knowledge/cards/administratif/contester-decision-administrative.md)
 
 ## Fonctionnement actuel — sans frais d'API
 
