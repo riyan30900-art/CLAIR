@@ -38,4 +38,4 @@ Les fiches sont une base de travail éditoriale, pas une preuve autonome que la 
 
 - [LOG-001 — Dépôt de garantie non restitué](cards/logement/depot-de-garantie-non-restitue.md)
 - [TRA-001 — Salaire impayé ou versé en retard](cards/travail/salaire-impaye-ou-en-retard.md)
-- [CON-001 — Produit défectueux et garantie légale de conformité](cards/consommation/produit-defectueux-garantie-conformite.md)
+- [CON-001 — Produit défectueux et garantie légale de conformité](cards/consommation/produit-defectueux-garantie-conformite.md)\n- [BAN-001 — Paiement par carte bancaire non autorisé](cards/banque/fraude-carte-bancaire-operation-non-autorisee.md)\n- [ASS-001 — Désaccord ou refus d'indemnisation habitation](cards/assurance/desaccord-refus-indemnisation-assurance-habitation.md)\n- [ADM-001 — Contester une décision administrative](cards/administratif/contester-decision-administrative.md)
