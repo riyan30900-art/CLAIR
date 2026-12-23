@@ -202,7 +202,7 @@ function exportDossier(dossier) {
     lines.push("- " + new Date(note.createdAt).toLocaleString("fr-FR") + " : " + note.text);
   });
   lines.push("", "Export généré par CLAIR. Vérifiez les informations importantes avant toute démarche.");
-  const blob = new Blob(["\\ufeff" + lines.join("\\n")], { type: "text/plain;charset=utf-8" });
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
@@ -210,7 +210,7 @@ function exportDossier(dossier) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 function deleteDossier(id) {
   const dossier = dossiers.find(item => item.id === id);
