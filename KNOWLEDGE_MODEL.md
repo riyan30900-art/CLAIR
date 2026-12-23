@@ -8,13 +8,16 @@ Cette approche est un système de génération augmentée par récupération doc
 
 ## Chaîne de traitement
 
-1. **Compréhension** : identifier le problème, les acteurs, le pays/territoire, les dates utiles et le niveau d'urgence.
-2. **Clarification** : poser une seule question à la fois si un fait manquant change la réponse.
-3. **Recherche documentaire** : interroger la base par mots-clés et recherche sémantique, avec filtres par domaine, territoire, statut et date.
-4. **Contrôle des sources** : ne retenir que des documents publiés ou validés, pertinents et non expirés.
-5. **Synthèse** : produire une explication simple en s'appuyant sur les passages sélectionnés.
-6. **Traçabilité** : afficher les sources utilisées et les dates de vérification.
-7. **Retour utilisateur** : recueillir un avis facultatif pour repérer les réponses incomplètes ou peu claires.
+1. **Compréhension initiale** : accepter une description précise, une phrase vague, un récit désordonné, une inquiétude ou l'absence de mots pour décrire le problème. Ne pas exiger une catégorie.
+2. **Aide à l'expression** : si le récit est flou, proposer une amorce simple et concrète. Aider à reconstituer les événements sans suggérer une version des faits.
+3. **Reformulation progressive** : résumer ce qui a été compris, distinguer faits, ressentis, hypothèses et inconnues, puis demander confirmation.
+4. **Clarification** : poser une seule question à la fois, avec des mots courants. Accepter « je ne sais pas », une réponse partielle ou le souhait de passer.
+5. **Qualification provisoire** : identifier une ou plusieurs pistes sans présenter une hypothèse comme un diagnostic établi.
+6. **Recherche documentaire** : interroger la base par mots-clés et recherche sémantique, avec filtres par domaine, territoire, statut et date.
+7. **Contrôle des sources** : ne retenir que des documents publiés ou validés, pertinents et non expirés.
+8. **Synthèse** : produire une explication simple en s'appuyant sur les passages sélectionnés.
+9. **Traçabilité** : afficher les sources utilisées et les dates de vérification.
+10. **Retour utilisateur** : recueillir un avis facultatif pour repérer les réponses incomplètes ou peu claires.
 
 ## Hiérarchie des connaissances
 
@@ -48,6 +51,10 @@ Les documents importés doivent conserver leur provenance. Les extraits doivent 
 ## Règles de réponse
 
 - Répondre uniquement dans la mesure où les sources disponibles le permettent.
+- Ne jamais interpréter l'incapacité à expliquer comme un manque de coopération ou comme la preuve d'une situation particulière.
+- Ne pas pousser l'utilisateur vers une catégorie avant d'avoir compris suffisamment les faits.
+- Ne jamais poser une question suggestive qui introduit des faits ou des accusations absents du récit.
+- Si la personne ne parvient pas à préciser, proposer une autre manière de raconter ou expliquer honnêtement ce qui ne peut pas encore être déterminé.
 - Citer les sources pertinentes à proximité des affirmations qu'elles soutiennent.
 - Distinguer les faits déclarés par la personne, les hypothèses et les règles vérifiées.
 - Ne pas inventer de délai, de numéro d'article, de coordonnées ou de procédure.
