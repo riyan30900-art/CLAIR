@@ -10,7 +10,7 @@ CLAIR est un projet d'assistant grand public qui aide à comprendre les problèm
 
 Le dépôt contient actuellement un prototype front-end responsive, sans serveur ni IA connectée. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
 
-Le projet est en phase de cadrage et de construction. Il n'est pas encore prêt pour un lancement public.
+Le projet est en phase de cadrage et de construction. Une première base documentaire est désormais créée avec trois fiches de travail (logement, travail et consommation), toutes au statut « brouillon documenté ». Le site reste un prototype : aucune IA n'est encore connectée et il n'est pas prêt pour un lancement public.
 
 ## Documentation du projet
 
@@ -21,6 +21,13 @@ Le projet est en phase de cadrage et de construction. Il n'est pas encore prêt 
 - [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
 - [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
 - [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
+- [Base de connaissances](knowledge/README.md) — organisation et règles éditoriales des fiches pratiques.
+
+### Premières fiches documentaires
+
+- [Dépôt de garantie non restitué](knowledge/cards/logement/depot-de-garantie-non-restitue.md)
+- [Salaire impayé ou versé en retard](knowledge/cards/travail/salaire-impaye-ou-en-retard.md)
+- [Produit défectueux et garantie légale de conformité](knowledge/cards/consommation/produit-defectueux-garantie-conformite.md)
 
 ## Lancer le prototype actuel
 
