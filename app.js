@@ -33,12 +33,14 @@ function readSavedDossiers() {
   }
 }
 function persistIfAllowed() {
-  if (!saveLocalInput.checked) return;
+  if (!saveLocalInput.checked) return false;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(dossiers));
+    return true;
   } catch {
     feedback.hidden = false;
-    feedback.textContent = "Le navigateur n'a pas permis l'enregistrement local. Votre dossier reste visible pendant cette session.";
+    feedback.textContent = "L'enregistrement local a échoué. Votre dossier reste visible pendant cette session, mais ne sera pas conservé après fermeture.";
+    return false;
   }
 }
 function updateCount() {
@@ -95,10 +97,10 @@ function createDossier(event) {
     notes: []
   };
   dossiers.unshift(dossier);
-  persistIfAllowed();
+  const saved = persistIfAllowed();
   renderDossiers();
   feedback.hidden = false;
-  feedback.textContent = saveLocalInput.checked
+  feedback.textContent = saved
     ? "Votre dossier a été créé et enregistré sur cet appareil. Vous pouvez maintenant organiser ses étapes."
     : "Votre dossier a été créé pour cette session. Il ne sera pas conservé après fermeture ou rechargement de la page.";
   titleInput.value = "";
@@ -123,7 +125,10 @@ function openDossier(id) {
     <div class="add-task-row"><input id="new-task" maxlength="140" placeholder="Ajouter une étape…"><button type="button" id="add-task">Ajouter</button></div>
     <h3>Notes de suivi</h3>
     <textarea id="new-note" rows="3" placeholder="Une réponse reçue, un appel effectué, une information à ne pas oublier…"></textarea>
-    <button type="button" class="small-primary note-save" id="save-note">Ajouter cette note</button>
+    <div class="dialog-actions">
+      <button type="button" class="small-primary note-save" id="save-note">Ajouter cette note</button>
+      <button type="button" class="small-secondary" id="export-dossier">Exporter mon dossier</button>
+    </div>
     <div class="notes-list">${(dossier.notes || []).map(note => `<p><small>${new Date(note.createdAt).toLocaleString("fr-FR")}</small><br>${escapeHtml(note.text)}</p>`).join("")}</div>
     <p class="dialog-disclaimer">Les étapes proposées sont un point de départ générique, pas une analyse automatique de votre situation. Vérifiez les informations importantes avant d'agir.</p>
   `;
@@ -152,6 +157,39 @@ function openDossier(id) {
     openDossier(id);
     renderDossiers();
   });
+  dialogContent.querySelector("#export-dossier").addEventListener("click", () => exportDossier(dossier));
+}
+function exportDossier(dossier) {
+  const lines = [
+    "DOSSIER CLAIR",
+    dossier.title,
+    "",
+    "Domaine : " + dossier.domain,
+    "Priorité indiquée : " + dossier.priority,
+    "Créé le : " + new Date(dossier.createdAt).toLocaleString("fr-FR"),
+    "",
+    "SITUATION",
+    dossier.description,
+    "",
+    "ÉTAPES"
+  ];
+  (dossier.tasks || []).forEach((task, index) => {
+    lines.push((task.done ? "[x] " : "[ ] ") + (index + 1) + ". " + task.text);
+  });
+  lines.push("", "NOTES DE SUIVI");
+  (dossier.notes || []).forEach(note => {
+    lines.push("- " + new Date(note.createdAt).toLocaleString("fr-FR") + " : " + note.text);
+  });
+  lines.push("", "Export généré par CLAIR. Vérifiez les informations importantes avant toute démarche.");
+  const blob = new Blob(["\\ufeff" + lines.join("\\n")], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "clair-dossier-" + new Date(dossier.createdAt).toISOString().slice(0, 10) + ".txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
 }
 function deleteDossier(id) {
   const dossier = dossiers.find(item => item.id === id);
@@ -174,13 +212,29 @@ dossierList.addEventListener("click", event => {
 });
 dialog.addEventListener("close", () => { currentDialogId = null; });
 saveLocalInput.addEventListener("change", () => {
+  feedback.hidden = false;
   if (saveLocalInput.checked) {
-    feedback.hidden = false;
-    feedback.textContent = "À partir de maintenant, les nouveaux dossiers et les modifications seront enregistrés sur cet appareil. Les dossiers de cette session seront également enregistrés.";
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(dossiers)); } catch {}
+    const saved = persistIfAllowed();
+    feedback.textContent = saved
+      ? "L'enregistrement est activé : vos dossiers et leurs modifications seront conservés sur cet appareil."
+      : "Le navigateur n'a pas autorisé l'enregistrement. Vos dossiers restent temporaires.";
   } else {
-    feedback.hidden = false;
-    feedback.textContent = "L'enregistrement automatique est désactivé. Les dossiers déjà enregistrés restent sur cet appareil jusqu'à leur suppression.";
+    let confirmed = true;
+    try {
+      if (localStorage.getItem(STORAGE_KEY)) {
+        confirmed = window.confirm("Désactiver l'enregistrement et supprimer les dossiers conservés sur cet appareil ? Ils resteront visibles jusqu'à la fermeture de cette session.");
+      }
+      if (confirmed) {
+        localStorage.removeItem(STORAGE_KEY);
+        feedback.textContent = "L'enregistrement est désactivé. Les dossiers ne sont conservés que pendant cette session.";
+      } else {
+        saveLocalInput.checked = true;
+        feedback.textContent = "L'enregistrement reste activé. Aucun dossier n'a été supprimé.";
+      }
+    } catch {
+      saveLocalInput.checked = true;
+      feedback.textContent = "Le navigateur n'a pas permis de modifier le stockage local.";
+    }
   }
 });
 dossiers = readSavedDossiers();
