@@ -20,7 +20,8 @@ Le projet est en phase de cadrage et de construction. Une première base documen
 - [Feuille de route technique](TECHNICAL_ROADMAP.md) — étapes d'architecture et décisions encore ouvertes.
 - [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
 - [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
-- [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).\n- [Dialogue guidé](GUIDED_DIALOGUE.md) — aide à la formulation des problèmes difficiles à expliquer.
+- [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
+- [Dialogue guidé](GUIDED_DIALOGUE.md) — aide à la formulation des problèmes difficiles à expliquer.
 - [Base de connaissances](knowledge/README.md) — organisation et règles éditoriales des fiches pratiques.
 
 ### Premières fiches documentaires
