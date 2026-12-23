@@ -95,3 +95,14 @@ test("désactiver le stockage supprime la copie locale après confirmation", asy
   expect(await page.evaluate(() => localStorage.getItem("clair.dossiers.v1"))).toBeNull();
   await expect(page.locator("#creation-feedback")).toContainText(/enregistrement est désactivé/i);
 });
+
+
+test("les prochaines étapes regroupent les tâches de tous les dossiers", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Organiser un changement de logement.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  const firstTask = page.locator(".task-overview-row").first();
+  await expect(firstTask).toBeVisible();
+  await expect(page.locator("#task-count")).toHaveText("5 étapes");
+  await firstTask.locator('input[type="checkbox"]').check();
+  await expect(page.locator("#task-count")).toHaveText("4 étapes");
+});
