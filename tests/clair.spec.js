@@ -138,7 +138,6 @@ test("l'interface ne déborde pas sur un écran de 320 pixels", async ({ page })
 test("la personne qui ne sait pas expliquer peut être guidée pour commencer", async ({ page }) => {
   await page.getByRole("button", { name: /Je ne sais pas comment expliquer/i }).click();
   const field = page.getByLabel(/Expliquez ce qui se passe/i);
-  await expect(field).toContainText("");
   await expect(field).toHaveValue(/Je ne sais pas exactement comment expliquer ma situation/);
   await expect(field).toHaveValue(/Ce qui m'inquiète ou me bloque/);
 });
