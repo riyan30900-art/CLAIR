@@ -8,9 +8,11 @@ CLAIR est un projet d'assistant grand public qui aide à comprendre les problèm
 
 ## État du projet
 
-Le dépôt contient actuellement un prototype front-end responsive, avec une interface de conversation et une fonction serveur préparée pour l'IA ; l'activation réelle nécessite le déploiement du backend et une clé API secrète. Un parcours guidé de démonstration aide désormais les personnes qui ne savent pas comment formuler leur problème. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
+Le dépôt contient un prototype front-end responsive et un assistant d'orientation guidé qui fonctionne localement dans le navigateur, sans clé API et sans appel à un service d'IA payant. Il accompagne les personnes qui ont du mal à formuler leur problème et propose un premier aiguillage dans six domaines : logement, travail, banque, assurance, administratif et consommation.
 
-Le projet est en phase de cadrage et de construction. Une première base documentaire est désormais créée avec trois fiches de travail (logement, travail et consommation), toutes au statut « brouillon documenté ». Le site reste un prototype : aucune IA n'est encore connectée et il n'est pas prêt pour un lancement public.
+Le moteur actuel repose sur des règles et des mots-clés : ce n'est pas une IA conversationnelle et il ne comprend pas encore librement toutes les formulations. Il pose quelques questions ciblées puis affiche des pistes générales et des liens institutionnels. Les messages ne sont pas envoyés à un serveur par le moteur de dialogue et ne sont pas conservés après fermeture ou rechargement de la page.
+
+Le projet reste un prototype. Les fiches documentaires du dépôt sont en cours de constitution et doivent être vérifiées avant d'être utilisées comme réponses de fond.
 
 ## Documentation du projet
 
@@ -21,7 +23,7 @@ Le projet est en phase de cadrage et de construction. Une première base documen
 - [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
 - [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
 - [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
-- [Premier branchement IA](AI_INTEGRATION.md) — architecture, activation et limites du premier assistant conversationnel.
+- [Ancienne piste d'intégration IA](AI_INTEGRATION.md) — documentation historique, non utilisée par la version actuelle.
 - [Dialogue guidé](GUIDED_DIALOGUE.md) — aide à la formulation des problèmes difficiles à expliquer.
 - [Base de connaissances](knowledge/README.md) — organisation et règles éditoriales des fiches pratiques.
 
@@ -31,7 +33,13 @@ Le projet est en phase de cadrage et de construction. Une première base documen
 - [Salaire impayé ou versé en retard](knowledge/cards/travail/salaire-impaye-ou-en-retard.md)
 - [Produit défectueux et garantie légale de conformité](knowledge/cards/consommation/produit-defectueux-garantie-conformite.md)
 
-## Déploiement de l'assistant IA\n\nLe front-end statique seul sur GitHub Pages ne peut pas exécuter la fonction serveur. Le projet comprend une fonction Vercel `api/chat.js` utilisant l'API Responses d'OpenAI. Pour activer l'assistant :\n\n1. Importer ce dépôt dans Vercel.\n2. Ajouter `OPENAI_API_KEY` dans les variables d'environnement Vercel (ne jamais la mettre dans le code ou dans GitHub).\n3. Déployer le projet ; l'URL Vercel servira le site et `/api/chat`.\n4. Facultativement définir `OPENAI_MODEL` ; par défaut le backend utilise `gpt-6.3-astra`.\n\nL'utilisation de l'API OpenAI est facturée séparément de ChatGPT. Le prototype IA ne dispose pas encore du RAG ni d'une recherche de sources en direct : il sert d'abord à tester la qualité du dialogue et de la clarification.\n\n## Lancer le prototype actuel
+## Fonctionnement actuel — sans frais d'API
+
+Le site utilise un assistant guidé exécuté dans le navigateur. Aucune clé API OpenAI n'est nécessaire. L'ancien endpoint serveur a été retiré afin d'éviter les appels payants et les erreurs de quota.
+
+Le déploiement statique peut rester sur Vercel Hobby, qui dispose d'une offre gratuite pour les projets personnels, dans les limites prévues par Vercel ([documentation officielle](https://vercel.com/docs/plans/hobby)). Aucun achat n'est demandé pour cette étape.
+
+## Lancer le prototype actuel
 
 Aucune installation n'est nécessaire : ouvrez simplement `index.html` dans un navigateur.
 
@@ -52,4 +60,4 @@ Aucune installation n'est nécessaire : ouvrez simplement `index.html` dans un n
 
 ## Avertissement
 
-Le prototype actuel fournit uniquement des pistes générales de démonstration. Il ne remplace pas un professionnel, une administration, un service d'urgence ou un conseil juridique personnalisé. Les informations devront être vérifiées et sourcées avant toute mise en production.
+Le prototype actuel fournit uniquement des pistes générales d'orientation. Il ne remplace pas un professionnel, une administration, un service d'urgence ou un conseil juridique personnalisé. Les informations devront être vérifiées et sourcées avant toute mise en production.
