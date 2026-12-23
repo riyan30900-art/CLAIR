@@ -1,170 +1,214 @@
+/* CLAIR — assistant d'orientation local, sans API externe.
+   Les messages restent dans la mémoire de cette page et ne sont pas envoyés à un serveur IA. */
 const problemInput = document.querySelector("#problem");
 const responseBox = document.querySelector("#response");
 const sendButton = document.querySelector("#send");
 const guidedBox = document.querySelector("#guided-dialogue");
 const guidedStart = document.querySelector("#guided-start");
 
-let conversation = [];
-let isSending = false;
+const domains = {
+  logement: {
+    label: "Logement",
+    keywords: ["logement","propriétaire","proprietaire","locataire","loyer","bail","caution","dépôt de garantie","depot de garantie","expulsion","logement","voisin","réparation","reparation","état des lieux","etat des lieux"],
+    question: "Pour mieux vous orienter, qu'est-ce qui se rapproche le plus de votre problème ?",
+    options: ["Une caution ou un dépôt de garantie", "Un loyer ou des charges", "Des réparations ou un logement dégradé", "Un bail, un préavis ou une expulsion", "Un voisin ou le voisinage", "Autre chose / je ne sais pas"],
+    intro: "Les difficultés de logement dépendent notamment de votre statut, du type de logement et des échanges déjà intervenus. Gardez les documents utiles (bail, état des lieux, courriers, photos), sans transmettre ici de données personnelles.",
+    next: "Notez les dates importantes et privilégiez les échanges écrits avec la personne concernée. Pour un premier éclairage neutre, contactez l'ADIL de votre département ; elle informe gratuitement sur les questions de logement.",
+    sources: [["Service-Public — dépôt de garantie","https://www.service-public.gouv.fr/particuliers/vosdroits/F31269"],["ANIL — information logement","https://www.anil.org/"],["Trouver son ADIL","https://www.anil.org/lanil-et-les-adil/votre-adil/"]]
+  },
+  travail: {
+    label: "Travail",
+    keywords: ["travail","employeur","salarié","salarie","salaire","paie","fiche de paie","contrat","licenciement","démission","demission","heures","congé","conge","harcèlement","harcelement","collègue","collegue","rupture","prud'hommes","prudhommes"],
+    question: "Quel est le sujet principal ?",
+    options: ["Un salaire, une prime ou des heures", "Mon contrat ou mes horaires", "Une sanction ou une rupture du contrat", "Mes conditions de travail ou une situation avec quelqu'un", "Un arrêt, un congé ou une absence", "Autre chose / je ne sais pas"],
+    intro: "En droit du travail, le statut (salarié, agent public, indépendant), le contrat, la convention collective et les dates peuvent changer l'analyse. Conservez contrat, bulletins de paie, plannings et échanges utiles.",
+    next: "Évitez de prendre une décision précipitée (démission, signature d'un document ou abandon de poste) sans avoir compris ses conséquences. Vous pouvez commencer par vérifier les informations sur le Code du travail numérique ou demander conseil à un interlocuteur compétent.",
+    sources: [["Code du travail numérique","https://code.travail.gouv.fr/"],["Service-Public — travail","https://www.service-public.gouv.fr/particuliers"],["Ministère du Travail","https://travail-emploi.gouv.fr/"]]
+  },
+  banque: {
+    label: "Banque",
+    keywords: ["banque","banquier","compte","carte bancaire","carte","virement","prélèvement","prelevement","frais bancaire","découvert","decouvert","crédit","credit","surendettement","paiement","fraude","arnaque","opération","operation"],
+    question: "De quelle difficulté s'agit-il principalement ?",
+    options: ["Une opération que je ne reconnais pas / une fraude", "Des frais ou un découvert", "Un compte bloqué ou clôturé", "Un crédit ou des difficultés de remboursement", "Un virement ou un paiement", "Autre chose / je ne sais pas"],
+    intro: "Pour une difficulté bancaire, distinguez bien une opération non autorisée, un désaccord commercial et une difficulté financière : les démarches ne sont pas les mêmes. Ne communiquez jamais vos codes, mots de passe ou numéros complets de carte.",
+    next: "Si vous suspectez une fraude en cours, contactez immédiatement votre banque par ses coordonnées officielles (application ou site saisi vous-même), faites opposition si nécessaire et conservez les preuves. Pour les autres litiges, commencez par une réclamation écrite à la banque puis vérifiez la procédure de médiation applicable.",
+    sources: [["Banque de France — particuliers","https://www.banque-france.fr/"],["ACPR — Info Banque-Assurance","https://acpr.banque-france.fr/fr/a-votre-service/particuliers/info-banque-assurance"],["Service-Public","https://www.service-public.gouv.fr/particuliers"]]
+  },
+  assurance: {
+    label: "Assurance",
+    keywords: ["assurance","assureur","sinistre","indemnisation","indemnité","indemnite","expertise","franchise","résiliation","resiliation","contrat d'assurance","garantie","dégât des eaux","degat des eaux","accident"],
+    question: "Qu'est-ce qui vous pose problème avec l'assurance ?",
+    options: ["Un sinistre déclaré mais pas réglé", "Une indemnisation trop faible ou refusée", "Une résiliation ou un contrat", "Une expertise ou une garantie contestée", "Une cotisation ou un prélèvement", "Autre chose / je ne sais pas"],
+    intro: "La réponse dépend du contrat, de la garantie invoquée, des circonstances du sinistre et des échanges avec l'assureur. Gardez le contrat, les conditions générales, la déclaration, les photos, l'expertise et les courriers.",
+    next: "Demandez à l'assureur une explication écrite et précise de sa position, en vous référant au contrat. Si la réclamation n'aboutit pas, vérifiez les conditions de saisine du médiateur compétent pour votre contrat.",
+    sources: [["Médiation de l'Assurance","https://www.mediation-assurance.org/"],["ACPR — Info Banque-Assurance","https://acpr.banque-france.fr/fr/a-votre-service/particuliers/info-banque-assurance"],["Service-Public","https://www.service-public.gouv.fr/particuliers"]]
+  },
+  administratif: {
+    label: "Administratif",
+    keywords: ["administration","administratif","préfecture","prefecture","caf","cpam","mairie","impôt","impot","impôts","impots","amende","titre de séjour","titre de sejour","rsa","aide","allocation","courrier officiel","démarche","demarche","dossier"],
+    question: "Qu'est-ce qui vous bloque dans votre démarche ?",
+    options: ["J'ai reçu un courrier ou une décision", "Mon dossier n'avance pas", "Une aide ou une prestation est refusée / suspendue", "Je n'arrive pas à faire une démarche", "Je veux contester une décision", "Autre chose / je ne sais pas"],
+    intro: "Les démarches administratives dépendent de l'organisme, de la décision et parfois d'un délai indiqué dans le courrier. Regardez le nom de l'organisme, la date, l'objet et les voies/délais de recours mentionnés. Ne partagez pas vos références personnelles ici.",
+    next: "Conservez le courrier complet et son enveloppe ou la preuve de réception. Si une décision est contestée, ne laissez pas passer le délai mentionné : demandez rapidement une aide adaptée si vous ne comprenez pas comment agir.",
+    sources: [["Service-Public — démarches des particuliers","https://www.service-public.gouv.fr/particuliers"],["Défenseur des droits","https://www.defenseurdesdroits.fr/"],["Justice.fr","https://www.justice.fr/"]]
+  },
+  consommation: {
+    label: "Consommation",
+    keywords: ["achat","commande","livraison","vendeur","magasin","produit","remboursement","garantie légale","abonnement","résiliation","resiliation","opérateur","operateur","internet","téléphone","telephone","facture","consommateur","consommation","service"],
+    question: "Quel type de problème rencontrez-vous ?",
+    options: ["Un achat ou une livraison", "Un produit défectueux ou une garantie", "Un abonnement ou une résiliation", "Une facture ou un service mal exécuté", "Un professionnel ne répond pas", "Autre chose / je ne sais pas"],
+    intro: "Pour un litige de consommation, identifiez le professionnel, la date d'achat ou de souscription, ce qui était prévu et ce qui s'est réellement passé. Gardez facture, confirmation de commande et échanges.",
+    next: "Commencez par adresser une réclamation écrite au professionnel et conservez-en la preuve. Si le litige persiste, SignalConso peut vous orienter et transmettre un signalement à l'entreprise ou à l'administration compétente.",
+    sources: [["SignalConso","https://signal.conso.gouv.fr/fr"],["DGCCRF — consommation","https://www.economie.gouv.fr/dgccrf"],["Service-Public","https://www.service-public.gouv.fr/particuliers"]]
+  }
+};
 
-function addChatMessage(role, text) {
+let history = [];
+let currentDomain = null;
+let stage = "start";
+let firstDescription = "";
+let selectedIssue = "";
+
+function addMessage(role, text, links = []) {
   const item = document.createElement("div");
   item.className = "chat-message " + (role === "user" ? "chat-user" : "chat-assistant");
   const label = document.createElement("strong");
-  label.textContent = role === "user" ? "Vous" : "CLAIR";
+  label.textContent = role === "user" ? "Vous" : "CLAIR · ORIENTATION";
   const content = document.createElement("p");
   content.textContent = text;
   item.append(label, content);
+  if (links.length) {
+    const list = document.createElement("ul");
+    list.className = "clair-source-list";
+    links.forEach(([name, url]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = name + " ↗";
+      li.append(a); list.append(li);
+    });
+    item.append(list);
+  }
   responseBox.append(item);
   responseBox.hidden = false;
-  item.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  return item;
+  item.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-
-function setSending(sending) {
-  isSending = sending;
-  sendButton.disabled = sending;
-  sendButton.textContent = sending ? "CLAIR réfléchit…" : "Envoyer";
-  sendButton.setAttribute("aria-busy", String(sending));
+function setSending(value) {
+  sendButton.disabled = value;
+  sendButton.textContent = value ? "Un instant…" : "Envoyer";
 }
-
-async function sendToClair(text) {
-  const message = text.trim();
-  if (!message || isSending) return;
-
-  guidedBox.hidden = true;
-  conversation.push({ role: "user", content: message });
-  addChatMessage("user", message);
-  problemInput.value = "";
-  setSending(true);
-
-  const waiting = addChatMessage("assistant", "Je prends connaissance de votre message…");
-  waiting.classList.add("chat-waiting");
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: conversation.slice(-16) })
-    });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "Le service est momentanément indisponible.");
-    if (typeof data.reply !== "string" || !data.reply.trim()) {
-      throw new Error("CLAIR n'a pas reçu de réponse exploitable.");
-    }
-    waiting.remove();
-    conversation.push({ role: "assistant", content: data.reply });
-    addChatMessage("assistant", data.reply);
-  } catch (error) {
-    waiting.remove();
-    const message = error.message.includes("Failed to fetch")
-      ? "Je n'arrive pas à joindre le serveur de CLAIR. L'assistant nécessite un déploiement avec son serveur sécurisé ; GitHub Pages seul ne peut pas exécuter l'IA."
-      : error.message;
-    addChatMessage("assistant", message);
-  } finally {
-    setSending(false);
-    problemInput.focus();
+function scoreDomain(text) {
+  const normalized = text.toLocaleLowerCase("fr");
+  let best = null, bestScore = 0;
+  for (const [key, config] of Object.entries(domains)) {
+    const score = config.keywords.reduce((sum, word) => sum + (normalized.includes(word) ? (word.includes(" ") ? 2 : 1) : 0), 0);
+    if (score > bestScore) { best = key; bestScore = score; }
   }
+  return bestScore >= 1 ? best : null;
 }
-
-const guidedQuestions = [
-  { title: "Pour commencer, qu'est-ce qui se rapproche le plus de votre situation ?", help: "Choisissez une réponse approximative. Vous pourrez expliquer autrement ensuite.", options: ["Un courrier ou un document que je ne comprends pas", "Une personne ou un organisme me pose problème", "Une question d'argent ou de paiement", "Mon travail ou mon employeur", "Mon logement ou mon propriétaire", "Un achat, un service ou un abonnement", "Autre chose", "Je ne sais pas"] },
-  { title: "Qu'est-ce qui s'est passé concrètement ?", help: "Racontez-le avec vos mots, même dans le désordre.", free: true },
-  { title: "Qu'est-ce qui vous inquiète le plus aujourd'hui ?", help: "Qu'est-ce qui vous gêne ou vous préoccupe le plus ?", free: true },
-  { title: "Y a-t-il une date ou une urgence à prendre en compte ?", help: "Par exemple un délai écrit, une convocation, une menace ou une situation qui s'aggrave.", options: ["Oui, il y a une date limite ou un délai écrit", "Oui, la situation peut s'aggraver rapidement", "Non, pas à ma connaissance", "Je ne sais pas"] }
-];
-let guidedAnswers = [];
-let guidedStep = 0;
-
-function startGuided() {
-  guidedAnswers = [];
-  guidedStep = 0;
-  responseBox.hidden = true;
-  guidedBox.hidden = false;
-  renderGuidedQuestion();
-  guidedBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-function renderGuidedQuestion() {
+function showChoices(title, help, options, callback) {
   guidedBox.replaceChildren();
-  const question = guidedQuestions[guidedStep];
-  const progress = document.createElement("div");
-  progress.className = "guided-progress";
-  progress.textContent = "ÉTAPE " + (guidedStep + 1) + " SUR " + guidedQuestions.length;
-  const title = document.createElement("h3");
-  title.textContent = question.title;
-  const help = document.createElement("p");
-  help.className = "guided-help";
-  help.textContent = question.help;
-  guidedBox.append(progress, title, help);
-
-  if (question.options) {
-    const choices = document.createElement("div");
-    choices.className = "guided-options";
-    question.options.forEach((option) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "guided-option";
-      button.textContent = option;
-      button.addEventListener("click", () => saveGuidedAnswer(option));
-      choices.append(button);
-    });
-    guidedBox.append(choices);
-  }
-  if (question.free) {
-    const area = document.createElement("textarea");
-    area.rows = 3;
-    area.className = "guided-text";
-    area.placeholder = "Écrivez ici, avec vos mots…";
-    area.setAttribute("aria-label", question.title);
-    const submit = document.createElement("button");
-    submit.type = "button";
-    submit.className = "guided-next";
-    submit.textContent = "Continuer →";
-    submit.addEventListener("click", () => saveGuidedAnswer(area.value.trim() || "Je ne sais pas"));
-    guidedBox.append(area, submit);
-  }
-  const controls = document.createElement("div");
-  controls.className = "guided-controls";
+  guidedBox.hidden = false;
+  const heading = document.createElement("h3"); heading.textContent = title;
+  const note = document.createElement("p"); note.className = "guided-help"; note.textContent = help;
+  const choices = document.createElement("div"); choices.className = "guided-options";
+  options.forEach(option => {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "guided-option"; button.textContent = option;
+    button.addEventListener("click", () => { guidedBox.hidden = true; callback(option); });
+    choices.append(button);
+  });
   const skip = document.createElement("button");
-  skip.type = "button";
-  skip.className = "text-button";
-  skip.textContent = "Je ne sais pas / passer";
-  skip.addEventListener("click", () => saveGuidedAnswer("Je ne sais pas"));
-  controls.append(skip);
-  if (guidedStep > 0) {
-    const back = document.createElement("button");
-    back.type = "button";
-    back.className = "text-button";
-    back.textContent = "← Question précédente";
-    back.addEventListener("click", () => { guidedStep--; renderGuidedQuestion(); });
-    controls.append(back);
-  }
-  guidedBox.append(controls);
+  skip.type = "button"; skip.className = "text-button"; skip.textContent = "Je ne sais pas / passer";
+  skip.addEventListener("click", () => { guidedBox.hidden = true; callback("Je ne sais pas"); });
+  guidedBox.append(heading,note,choices,skip);
 }
-function saveGuidedAnswer(answer) {
-  guidedAnswers[guidedStep] = answer;
-  guidedStep++;
-  if (guidedStep < guidedQuestions.length) {
-    renderGuidedQuestion();
+function showFreeQuestion(title, help, callback) {
+  guidedBox.replaceChildren(); guidedBox.hidden = false;
+  const heading = document.createElement("h3"); heading.textContent = title;
+  const note = document.createElement("p"); note.className = "guided-help"; note.textContent = help;
+  const area = document.createElement("textarea"); area.rows = 3; area.className = "guided-text";
+  area.placeholder = "Écrivez ici, avec vos mots…"; area.setAttribute("aria-label", title);
+  const next = document.createElement("button"); next.type = "button"; next.className = "guided-next"; next.textContent = "Continuer →";
+  next.addEventListener("click", () => { const value = area.value.trim(); if (!value) { area.focus(); return; } guidedBox.hidden = true; callback(value); });
+  const skip = document.createElement("button"); skip.type = "button"; skip.className = "text-button"; skip.textContent = "Je ne sais pas / passer";
+  skip.addEventListener("click", () => { guidedBox.hidden = true; callback("Je ne sais pas"); });
+  guidedBox.append(heading,note,area,next,skip);
+}
+function isUrgent(text) {
+  return /(danger immédiat|me menace|violence|frappe|agression|suicide|me faire du mal|urgence médicale|expulsion demain|expulsé demain|coupure aujourd'hui|fraude en cours|carte utilisée maintenant)/i.test(text);
+}
+function begin(text) {
+  firstDescription = text;
+  const match = scoreDomain(text);
+  if (isUrgent(text)) {
+    addMessage("assistant","Ce que vous décrivez peut nécessiter une aide immédiate. Si une personne est en danger ou a besoin de soins urgents, contactez les services d'urgence sans attendre. Ne restez pas seul face à la situation. Pour une fraude bancaire en cours, contactez immédiatement votre banque par un canal officiel.");
+  }
+  if (!match) {
+    stage = "domain";
+    showChoices("Je vais vous aider à trouver le bon point de départ.", "Même si vous hésitez, choisissez ce qui s'en rapproche le plus. Vous pouvez aussi répondre « je ne sais pas ».", ["Logement","Travail","Banque","Assurance","Administratif","Consommation","Autre chose / je ne sais pas"], chooseDomain);
     return;
   }
-  const summary = guidedQuestions.map((question, index) =>
-    question.title + "\n" + (guidedAnswers[index] || "Non précisé")
-  ).join("\n\n");
-  guidedBox.hidden = true;
-  sendToClair("Je ne sais pas bien expliquer mon problème. Aidez-moi à comprendre à partir de ces éléments :\n\n" + summary);
+  chooseDomain(match);
 }
-
-sendButton.addEventListener("click", () => sendToClair(problemInput.value));
-problemInput.addEventListener("keydown", (event) => {
-  if ((event.metaKey || event.ctrlKey) && event.key === "Enter") sendButton.click();
-});
-guidedStart.addEventListener("click", startGuided);
-
-document.querySelectorAll("[data-topic]").forEach((button) => {
-  button.addEventListener("click", () => {
-    problemInput.value = "J'ai une question concernant : " + button.dataset.topic.toLowerCase() + ". ";
-    problemInput.focus();
-    document.querySelector("#assistant").scrollIntoView({ behavior: "smooth" });
+function chooseDomain(value) {
+  const key = domains[value] ? value : Object.keys(domains).find(k => domains[k].label.toLowerCase() === String(value).toLowerCase());
+  if (!key) {
+    showFreeQuestion("Qu'est-ce qui s'est passé en dernier ?", "Un événement, un appel, un courrier ou une décision suffit pour commencer.", finishUnknown);
+    return;
+  }
+  currentDomain = key;
+  stage = "issue";
+  const d = domains[key];
+  showChoices(d.question, "Choisissez une réponse approximative, ou passez cette question.", d.options, issue => {
+    selectedIssue = issue;
+    stage = "details";
+    showFreeQuestion("Pouvez-vous me raconter un peu ce qui s'est passé ?", "Par exemple : qui est concerné, ce qui a été dit ou fait, et depuis quand. N'indiquez pas de nom complet ni de numéro personnel.", details => {
+      stage = "urgency";
+      showChoices("Y a-t-il une date limite ou une urgence ?", "Une date sur un courrier, une convocation, une situation qui s'aggrave…", ["Oui, une date est indiquée dans un courrier", "Oui, la situation s'aggrave rapidement", "Non, pas à ma connaissance", "Je ne sais pas"], urgency => finishDomain(details, urgency));
+    });
+  });
+}
+function finishUnknown(details) {
+  addMessage("assistant","Merci. Je ne parviens pas encore à rattacher votre situation à un domaine précis, et je préfère ne pas deviner. Vous pouvez commencer par conserver les documents ou messages liés à l'événement et noter les dates. Si vous avez reçu un courrier officiel, regardez l'organisme expéditeur, la date et les éventuels délais. Vous pouvez aussi reformuler votre problème avec une phrase simple : « Je voulais…, mais… » ou « Depuis…, il se passe… ». Si vous le souhaitez, choisissez l'un des six domaines pour que je vous guide.");
+  stage = "start";
+}
+function finishDomain(details, urgency) {
+  const d = domains[currentDomain];
+  const urgent = urgency.startsWith("Oui");
+  const summary = "Voici ce que j'ai compris : vous évoquez un problème concernant " + d.label.toLowerCase() + " (" + selectedIssue.toLowerCase() + "). Vous expliquez : « " + details + " ». " + (urgency === "Je ne sais pas" ? "Le caractère urgent reste à vérifier. " : urgency + ". ");
+  addMessage("assistant", summary + "\n\n" + d.intro + "\n\n" + d.next + (urgent ? "\n\nComme vous signalez une échéance ou une aggravation, faites vérifier rapidement votre situation par un interlocuteur humain compétent. Je ne peux pas calculer un délai sans connaître le document et les faits exacts." : "") + "\n\n**Limite importante :** cette première orientation repose sur vos réponses et ne constitue pas une vérification juridique personnalisée. Les règles et délais précis doivent être contrôlés à partir de votre situation et des sources officielles.", d.sources);
+  stage = "start";
+  currentDomain = null;
+}
+function sendLocal(text) {
+  const message = text.trim();
+  if (!message) return;
+  addMessage("user", message);
+  problemInput.value = "";
+  if (stage === "start") begin(message);
+  else if (stage === "domain") chooseDomain(message);
+  else addMessage("assistant","Pour éviter de vous orienter à tort, reprenons simplement : dites-moi ce qui s'est passé en dernier, ou choisissez un domaine ci-dessous.");
+}
+function resetAssistant() {
+  responseBox.replaceChildren(); responseBox.hidden = true;
+  guidedBox.replaceChildren(); guidedBox.hidden = true;
+  history = []; currentDomain = null; stage = "start"; firstDescription = ""; selectedIssue = "";
+  problemInput.value = ""; problemInput.focus();
+}
+sendButton.addEventListener("click", () => sendLocal(problemInput.value));
+problemInput.addEventListener("keydown", event => { if ((event.metaKey || event.ctrlKey) && event.key === "Enter") sendButton.click(); });
+guidedStart.addEventListener("click", () => {
+  if (!responseBox.hidden) addMessage("assistant","Aucun souci. On peut repartir de zéro et avancer avec des questions simples.");
+  stage = "start";
+  showChoices("Qu'est-ce qui se rapproche le plus de votre situation ?", "Vous n'avez pas besoin de connaître le bon terme.", ["J'ai reçu un courrier ou un document", "Une personne ou un organisme me pose problème", "Une question d'argent ou de paiement", "Mon travail ou mon employeur", "Mon logement", "Un achat ou un service", "Autre chose / je ne sais pas"], value => {
+    const map = {"Mon logement":"logement","Mon travail ou mon employeur":"travail","Une question d'argent ou de paiement":"banque","Un achat ou un service":"consommation"};
+    const key = map[value];
+    if (key) chooseDomain(key); else if (value === "J'ai reçu un courrier ou un document") chooseDomain("administratif"); else chooseDomain(null);
   });
 });
+document.querySelectorAll("[data-topic]").forEach(button => button.addEventListener("click", () => {
+  const key = button.dataset.topic.toLowerCase();
+  problemInput.value = "J'ai une question concernant : " + key + ". ";
+  problemInput.focus();
+  document.querySelector("#assistant").scrollIntoView({behavior:"smooth"});
+}));
