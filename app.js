@@ -156,17 +156,7 @@ function chooseDomain(value) {
     showFreeQuestion("Qu'est-ce qui s'est passé en dernier ?", "Un événement, un appel, un courrier ou une décision suffit pour commencer.", finishUnknown);
     return;
   }
-  currentDomain = key;
-  stage = "issue";
-  const d = domains[key];
-  showChoices(d.question, "Choisissez une réponse approximative, ou passez cette question.", d.options, issue => {
-    selectedIssue = issue;
-    stage = "details";
-    showFreeQuestion("Pouvez-vous me raconter un peu ce qui s'est passé ?", "Par exemple : qui est concerné, ce qui a été dit ou fait, et depuis quand. N'indiquez pas de nom complet ni de numéro personnel.", details => {
-      stage = "urgency";
-      showChoices("Y a-t-il une date limite ou une urgence ?", "Une date sur un courrier, une convocation, une situation qui s'aggrave…", ["Oui, une date est indiquée dans un courrier", "Oui, la situation s'aggrave rapidement", "Non, pas à ma connaissance", "Je ne sais pas"], urgency => finishDomain(details, urgency));
-    });
-  });
+  startDomainFlow(key);
 }
 function finishUnknown(details) {
   addMessage("assistant","Merci. Je ne parviens pas encore à rattacher votre situation à un domaine précis, et je préfère ne pas deviner. Vous pouvez commencer par conserver les documents ou messages liés à l'événement et noter les dates. Si vous avez reçu un courrier officiel, regardez l'organisme expéditeur, la date et les éventuels délais. Vous pouvez aussi reformuler votre problème avec une phrase simple : « Je voulais…, mais… » ou « Depuis…, il se passe… ». Si vous le souhaitez, choisissez l'un des six domaines pour que je vous guide.");
@@ -197,6 +187,7 @@ Si le délai est proche ou si la décision a un effet important, faites vérifie
   addMessage("assistant", summary + "\n\n" + guidance + (urgent ? "\n\nComme vous signalez une échéance ou une aggravation, faites vérifier rapidement votre situation par un interlocuteur humain compétent. Je ne peux pas calculer un délai sans connaître le document et les faits exacts." : "") + "\n\nLimite importante : cette première orientation repose sur vos réponses et ne constitue pas une vérification juridique personnalisée. Les règles et délais précis doivent être contrôlés à partir de votre situation et des sources officielles.", links);
   stage = "start";
   currentDomain = null;
+  pendingDetails = "";
 }
 function detectIssue(domainKey, text) {
   const value = text.toLocaleLowerCase("fr");
