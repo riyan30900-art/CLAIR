@@ -198,14 +198,89 @@ Si le délai est proche ou si la décision a un effet important, faites vérifie
   stage = "start";
   currentDomain = null;
 }
+function detectIssue(domainKey, text) {
+  const value = text.toLocaleLowerCase("fr");
+  const rules = {
+    logement: [["caution","dépôt de garantie"],["loyer","charges"],["réparation","logement dégradé"],["bail","préavis","expulsion"],["voisin","voisinage"]],
+    travail: [["salaire","paie","heures","prime"],["contrat","horaires"],["licenciement","sanction","démission","rupture"],["harcèlement","conditions de travail","collègue"],["arrêt","congé","absence"]],
+    banque: [["fraude","opération inconnue","paiement non autorisé","carte volée"],["frais","découvert"],["compte bloqué","clôturé"],["crédit","remboursement","surendettement"],["virement","paiement"]],
+    assurance: [["sinistre","dégât des eaux"],["indemnisation","refus","remboursement"],["résiliation","contrat"],["expertise","garantie"],["cotisation","prélèvement"]],
+    administratif: [["courrier","décision","notification"],["dossier","n'avance","bloqué"],["refus","suspension","prestation"],["démarche","formulaire"],["contester","recours"]],
+    consommation: [["achat","commande","livraison"],["défectueux","garantie","panne"],["abonnement","résiliation"],["facture","service"],["professionnel","vendeur","répond pas"]]
+  };
+  const options = domains[domainKey].options;
+  let best=-1, score=0;
+  (rules[domainKey]||[]).forEach((group,i)=>{
+    const current=group.reduce((n,word)=>n+(value.includes(word)?1:0),0);
+    if(current>score){score=current;best=i;}
+  });
+  return score ? options[best] : null;
+}
+function askUrgency() {
+  stage="urgency";
+  showChoices("Y a-t-il une date limite ou une urgence ?", "Vous pouvez aussi écrire une date ou expliquer ce qui vous inquiète.", ["Oui, une date est indiquée dans un courrier","Oui, la situation s'aggrave rapidement","Non, pas à ma connaissance","Je ne sais pas"], urgency=>finishDomain(pendingDetails,urgency));
+}
+let pendingDetails = "";
+function startDomainFlow(key) {
+  currentDomain=key; stage="issue";
+  const d=domains[key];
+  showChoices(d.question,"Choisissez une réponse approximative, ou écrivez-la librement dans le champ principal.",d.options,issue=>{
+    selectedIssue=issue;
+    stage="details";
+    showFreeQuestion("Pouvez-vous me raconter un peu ce qui s'est passé ?","Par exemple : qui est concerné, ce qui a été dit ou fait, et depuis quand. N'indiquez pas de nom complet ni de numéro personnel.",details=>{
+      pendingDetails=details;
+      askUrgency();
+    });
+  });
+}
 function sendLocal(text) {
-  const message = text.trim();
-  if (!message) return;
-  addMessage("user", message);
-  problemInput.value = "";
-  if (stage === "start") begin(message);
-  else if (stage === "domain") chooseDomain(message);
-  else addMessage("assistant","Pour éviter de vous orienter à tort, reprenons simplement : dites-moi ce qui s'est passé en dernier, ou choisissez un domaine ci-dessous.");
+  const message=text.trim();
+  if(!message) return;
+  addMessage("user",message);
+  problemInput.value="";
+  if(stage==="start") {
+    begin(message);
+    return;
+  }
+  const detected=scoreDomain(message);
+  if(currentDomain && detected && detected!==currentDomain) {
+    addMessage("assistant","Je comprends que vous souhaitez peut-être parler d'un autre sujet. On peut changer de sujet sans perdre les messages précédents. Je reprends donc sur : "+domains[detected].label+".");
+    startDomainFlow(detected);
+    return;
+  }
+  if(stage==="domain") {
+    const key=Object.keys(domains).find(k=>domains[k].label.toLowerCase()===message.toLowerCase());
+    if(key) startDomainFlow(key);
+    else if(/je ne sais pas|autre/i.test(message)) finishUnknown(message);
+    else {
+      const match=scoreDomain(message);
+      if(match) startDomainFlow(match);
+      else showChoices("Quel domaine correspond le mieux ?", "Si vous hésitez, choisissez « autre chose ».",["Logement","Travail","Banque","Assurance","Administratif","Consommation","Autre chose / je ne sais pas"],chooseDomain);
+    }
+    return;
+  }
+  if(stage==="issue") {
+    const match=detectIssue(currentDomain,message);
+    selectedIssue=match||message;
+    stage="details";
+    showFreeQuestion("Pouvez-vous me raconter un peu ce qui s'est passé ?","Vous pouvez répondre avec vos mots, même si vous n'êtes pas sûr des termes.",details=>{
+      pendingDetails=details;
+      askUrgency();
+    });
+    return;
+  }
+  if(stage==="details") {
+    pendingDetails=message;
+    askUrgency();
+    return;
+  }
+  if(stage==="urgency") {
+    const lower=message.toLocaleLowerCase("fr");
+    let urgency="Je ne sais pas";
+    if(/non|pas urgent|aucune date|pas de délai/.test(lower)) urgency="Non, pas à ma connaissance";
+    else if(/oui|demain|aujourd'hui|aujourd’hui|date limite|délai|convocation|expulsion|coupure/.test(lower)) urgency="Oui, une date est indiquée dans un courrier";
+    finishDomain(pendingDetails,urgency);
+  }
 }
 function resetAssistant() {
   responseBox.replaceChildren(); responseBox.hidden = true;
