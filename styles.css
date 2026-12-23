@@ -4,3 +4,6 @@
 .chat-message{padding:13px 15px;border-radius:9px;margin:12px 0;max-width:92%;font-size:13px;line-height:1.7;white-space:pre-wrap}.chat-message strong{display:block;font:700 10px Manrope,sans-serif;letter-spacing:.5px;margin-bottom:5px}.chat-message p{margin:0}.chat-user{margin-left:auto;background:#e8f1eb;color:#304c3e}.chat-assistant{margin-right:auto;background:#f4f6f3;color:#4f5f55;border:1px solid #e8ece7}.chat-assistant strong{color:#315d48}.chat-waiting{opacity:.7}.send-button:disabled{opacity:.65;cursor:wait}.response{max-height:560px;overflow:auto}
 
 .clair-source-list{margin:12px 0 0;padding:11px 0 0 17px;border-top:1px solid #e6ece7;font-size:11px;line-height:1.9;color:#587363}.clair-source-list a{color:#315d48;text-decoration:underline;text-underline-offset:2px}.chat-assistant p{white-space:pre-line}
+
+.guided-navigation{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(70,100,80,.14)}
+.guided-navigation .text-button{font-size:12px;color:#52735f;text-decoration:underline;text-underline-offset:3px}
