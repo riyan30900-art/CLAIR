@@ -19,6 +19,7 @@
     <nav aria-label="Navigation principale">
       <a href="#fonctionnement">Comment ça marche</a>
       <a href="#espaces">Ce que je peux faire</a>
+      <a href="#mes-taches">Mes tâches</a>
       <a href="#mes-dossiers">Mes dossiers</a>
     </nav>
     <a class="top-cta" href="#nouveau-dossier">Créer un dossier <span aria-hidden="true">↗</span></a>
@@ -72,6 +73,14 @@
         </aside>
       </div>
       <div id="creation-feedback" class="creation-feedback" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="tasks-overview-section" id="mes-taches">
+      <div class="section-kicker">AVANCER PETIT À PETIT</div>
+      <div class="section-title-row"><div><h2>Mes prochaines étapes</h2><p>Retrouvez ici les tâches encore à faire, tous dossiers confondus.</p></div><span class="count-pill" id="task-count" aria-live="polite">0 étape</span></div>
+      <div id="task-overview-list" class="task-overview-list" aria-live="polite">
+        <div class="empty-state"><span>✓</span><b>Rien à faire pour le moment.</b><p>Les étapes de vos dossiers apparaîtront ici.</p></div>
+      </div>
     </section>
 
     <section class="dossiers-section" id="mes-dossiers">
