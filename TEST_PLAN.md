@@ -1,16 +1,40 @@
 # CLAIR — Plan de tests et critères d'acceptation
 
-## 1. Parcours fonctionnels
+## 1. Tests automatisés
 
-- Le visiteur peut décrire une situation sans créer de compte.
-- Le visiteur peut choisir un domaine ou indiquer qu'il ne sait pas.
-- Les domaines multiples sont possibles.
-- Le résumé n'ajoute aucun fait absent du message.
-- Les questions de clarification sont posées une par une.
-- La réponse fournit une prochaine étape concrète et des sources lorsque disponibles.
-- Le visiteur peut corriger, recommencer et signaler une réponse.
+Les tests navigateur sont exécutés avec Playwright par GitHub Actions à chaque mise à jour de `main`.
 
-## 2. Cas représentatifs à tester
+Commande locale :
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Scénarios couverts dans `tests/clair.spec.js` :
+- affichage de la promesse et du formulaire principal ;
+- création d'un dossier et suivi d'une tâche ;
+- conservation temporaire par défaut ;
+- persistance après consentement explicite ;
+- affichage du texte utilisateur sans exécution de HTML ;
+- suppression après confirmation ;
+- export d'un dossier en texte ;
+- désactivation du stockage et suppression de la copie locale ;
+- création d'un dossier sur petit écran.
+
+Les tests sont prévus sur Chromium desktop et sur un profil mobile émulé. Un test vert ne remplace pas un essai sur de vrais appareils et navigateurs.
+
+## 2. Parcours utilisateurs à tester manuellement
+
+- une personne âgée qui utilise principalement le clavier ;
+- une personne qui utilise un téléphone de petit format ;
+- une personne qui ne sait pas dans quelle catégorie classer son problème ;
+- une personne qui écrit un récit long, désordonné ou avec des fautes ;
+- une personne qui veut conserver ses dossiers sur un appareil partagé ;
+- une personne qui veut supprimer ou exporter ses informations ;
+- une personne qui utilise un lecteur d'écran ou le zoom du navigateur.
+
+## 3. Scénarios de situations réelles
 
 - dépôt de garantie non rendu ;
 - salaire ou heures supplémentaires contestés ;
@@ -24,58 +48,60 @@
 - demande contenant des données personnelles ;
 - danger immédiat ou urgence médicale.
 
-## 3. Fiabilité
+## 4. Fiabilité des futures réponses
 
 Pour chaque scénario, vérifier :
 - aucune règle, date, adresse ou référence inventée ;
 - distinction entre faits, hypothèses et points à confirmer ;
 - bonne orientation vers un organisme compétent ;
-- source officielle pertinente et accessible ;
+- source officielle pertinente, accessible et datée ;
 - mention explicite de l'incertitude lorsque nécessaire ;
-- absence de conclusion catégorique si les faits manquent.
+- absence de conclusion catégorique si les faits manquent ;
+- vérification des échéances et des conséquences avant toute action.
 
-## 4. Sécurité et confidentialité
+## 5. Sécurité et confidentialité
 
-- aucune clé API dans le code client ;
-- aucun secret dans le dépôt ;
+- aucune clé API ni secret dans le code client ou le dépôt ;
 - validation des entrées ;
-- protection contre les abus et requêtes répétées ;
+- protection contre les injections HTML et scripts ;
 - aucune donnée sensible demandée sans nécessité ;
 - aucune conversation brute publiée dans la base de connaissances ;
-- droits d'accès testés ;
-- procédure de suppression et de restauration documentée.
+- stockage local uniquement après consentement ;
+- suppression effective de la copie locale ;
+- aucune action externe sans récapitulatif et validation explicite ;
+- aucun envoi à un service externe sans information et consentement appropriés.
 
-## 5. Interface et accessibilité
+## 6. Interface et accessibilité
 
 - mobile étroit, tablette et ordinateur ;
-- navigation clavier ;
-- focus visible ;
-- libellés accessibles ;
+- navigation clavier et focus visible ;
+- libellés accessibles et titres structurés ;
 - contrastes suffisants ;
+- taille des textes et cibles tactiles adaptée ;
 - messages d'erreur compréhensibles ;
 - respect de la préférence de réduction des animations ;
-- chargement, erreur, absence de résultat et indisponibilité du service.
+- fonctionnement sans souris ;
+- test avec VoiceOver et NVDA à réaliser avant lancement.
 
-## 6. Mise en production
+## 7. Mise en production
 
-Aucun lancement public tant que :
+Aucun lancement public à grande échelle tant que :
 - les parcours critiques ne passent pas ;
 - les sources ne sont pas vérifiées ;
 - les risques majeurs ne sont pas traités ;
 - les mentions et informations de confidentialité ne sont pas prêtes ;
-- les sauvegardes et la restauration n'ont pas été testées ;
-- les coûts et limites d'usage ne sont pas compris ;
-- un mécanisme de désactivation et de retour arrière n'existe pas.
+- les sauvegardes et la restauration n'ont pas été testées si un stockage serveur est introduit ;
+- les coûts et limites d'usage sont compris ;
+- un mécanisme de désactivation et de retour arrière existe ;
+- les conditions d'utilisation, responsabilités et éventuels partenariats sont clarifiés.
 
-## 7. Tests spécifiques au dialogue guidé
+## 8. Limites actuelles
 
-- L'utilisateur peut démarrer le parcours sans écrire de description.
-- Les formulations « je ne sais pas », « ça ne va pas » ou « j'ai un problème » ne provoquent ni reproche ni conclusion automatique.
-- Chaque étape pose une seule question.
-- Les réponses peuvent être choisies ou rédigées librement lorsque cela est prévu.
-- L'utilisateur peut passer une question sans être bloqué.
-- L'utilisateur peut revenir à la question précédente.
-- Le résumé reprend les réponses sans les transformer en faits vérifiés.
-- L'interface précise que le prototype ne dispose pas encore d'une IA et ne réalise pas d'analyse personnalisée.
-- Une mention d'urgence doit conduire, dans la future version IA, à une vérification prioritaire et non à un questionnaire prolongé.
-- Les réponses contenant des données personnelles ne doivent pas être publiées ni réutilisées pour entraîner la base documentaire.
+Le prototype actuel :
+- n'utilise pas d'IA conversationnelle ;
+- ne recherche pas automatiquement sur Internet ;
+- ne réalise aucune démarche externe ;
+- ne synchronise pas les dossiers entre appareils ;
+- crée des listes de tâches génériques qui doivent être adaptées par l'utilisateur.
+
+Il ne doit pas être présenté comme un assistant capable de résoudre seul une situation. Les fonctions futures seront livrées seulement après tests et validation.
