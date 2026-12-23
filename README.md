@@ -1,63 +1,64 @@
 # CLAIR
 
-**Un problème ? On vous aide à y voir clair.**
+**Votre assistant personnel pour résoudre les problèmes du quotidien.**
 
-CLAIR est un projet d'assistant grand public qui aide à comprendre les problèmes du quotidien, identifier les prochaines démarches utiles et trouver le bon interlocuteur.
+CLAIR aide chacun à comprendre une situation, l'organiser en dossier, préparer des actions et garder le fil jusqu'à la prochaine étape.
 
-**Signature :** Comprenez. Décidez. Avancez.
+## Nouvelle orientation produit
 
-## État du projet
+CLAIR évolue d'un outil d'orientation vers un copilote personnel du quotidien. Il n'est pas limité au droit ou aux démarches administratives.
 
-Le dépôt contient un prototype front-end responsive et un assistant d'orientation guidé qui fonctionne localement dans le navigateur, sans clé API et sans appel à un service d'IA payant. Il accompagne les personnes qui ont du mal à formuler leur problème et propose un premier aiguillage dans six domaines : logement, travail, banque, assurance, administratif et consommation.
+### Les six capacités visées
 
-Le moteur actuel repose sur des règles et des mots-clés : ce n'est pas une IA conversationnelle et il ne comprend pas encore librement toutes les formulations. Il pose quelques questions ciblées puis affiche des pistes générales et des liens institutionnels. Les messages ne sont pas envoyés à un serveur par le moteur de dialogue et ne sont pas conservés après fermeture ou rechargement de la page.
+1. **Comprendre** — recueillir un récit libre et clarifier les faits.
+2. **Analyser** — identifier les informations manquantes, les risques et les options à vérifier.
+3. **Organiser** — transformer une situation en dossier, tâches et échéances.
+4. **Préparer** — préparer des courriers, messages, formulaires et comparatifs.
+5. **Agir** — effectuer certaines tâches uniquement avec l'autorisation explicite de l'utilisateur.
+6. **Suivre** — reprendre le dossier à partir des réponses et événements nouveaux.
 
-Le projet reste un prototype. Les fiches documentaires du dépôt sont en cours de constitution et doivent être vérifiées avant d'être utilisées comme réponses de fond.
+## État de la version actuelle
 
-## Documentation du projet
+Le site contient un prototype front-end responsive avec :
+- création d'un dossier à partir d'un récit libre ;
+- choix facultatif d'un domaine et d'une priorité ;
+- génération d'une première liste générique de tâches ;
+- suivi des tâches et ajout de notes ;
+- suppression d'un dossier ;
+- conservation en mémoire de session par défaut ;
+- enregistrement dans le navigateur uniquement si l'utilisateur coche explicitement cette option.
 
-- [Cahier des charges produit](PRODUCT_SPEC.md) — objectifs, fonctionnalités et format des réponses.
-- [Parcours utilisateurs](USER_FLOWS.md) — dialogue, clarification et gestion des urgences.
-- [Sécurité, confidentialité et confiance](SAFETY_AND_TRUST.md) — règles de fiabilité, données personnelles et apprentissage contrôlé.
-- [Feuille de route technique](TECHNICAL_ROADMAP.md) — étapes d'architecture et décisions encore ouvertes.
-- [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
-- [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
-- [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
-- [Ancienne piste d'intégration IA](AI_INTEGRATION.md) — documentation historique, non utilisée par la version actuelle.
-- [Dialogue guidé](GUIDED_DIALOGUE.md) — aide à la formulation des problèmes difficiles à expliquer.
-- [Base de connaissances](knowledge/README.md) — organisation et règles éditoriales des fiches pratiques.
+**Limites actuelles :** il n'y a pas encore d'IA conversationnelle, de recherche automatique, de synchronisation entre appareils, de compte utilisateur ni d'exécution de démarches externes. Les listes de tâches sont des points de départ génériques, pas des recommandations individualisées. Aucune action externe n'est effectuée.
 
-### Premières fiches documentaires
+## Confidentialité et sécurité
 
-- [Dépôt de garantie non restitué](knowledge/cards/logement/depot-de-garantie-non-restitue.md)
-- [Salaire impayé ou versé en retard](knowledge/cards/travail/salaire-impaye-ou-en-retard.md)
-- [Produit défectueux et garantie légale de conformité](knowledge/cards/consommation/produit-defectueux-garantie-conformite.md)\n- [Paiement par carte non autorisé](knowledge/cards/banque/fraude-carte-bancaire-operation-non-autorisee.md)\n- [Désaccord avec une assurance habitation](knowledge/cards/assurance/desaccord-refus-indemnisation-assurance-habitation.md)\n- [Contester une décision administrative](knowledge/cards/administratif/contester-decision-administrative.md)
+- Aucun dossier n'est envoyé à un serveur par cette version statique.
+- Par défaut, les dossiers restent en mémoire pendant la session du navigateur.
+- Si l'utilisateur active l'option, les données sont enregistrées dans le stockage local du navigateur sur cet appareil.
+- Les données locales peuvent être accessibles à une autre personne utilisant le même profil de navigateur ; ne pas activer l'enregistrement sur un appareil partagé.
+- Ne pas saisir de mots de passe, données bancaires complètes ou informations médicales détaillées.
+- Aucune action externe ne doit être réalisée sans présentation de l'action et validation explicite.
 
-## Fonctionnement actuel — sans frais d'API
+## Technologies et coûts
 
-Le site utilise un assistant guidé exécuté dans le navigateur. Aucune clé API OpenAI n'est nécessaire. L'ancien endpoint serveur a été retiré afin d'éviter les appels payants et les erreurs de quota.
+Le prototype reste un site statique HTML/CSS/JavaScript, sans clé API et sans service payant obligatoire. Le déploiement Vercel existant peut continuer à servir le site statique dans les limites de l'offre utilisée.
 
-Le déploiement statique peut rester sur Vercel Hobby, qui dispose d'une offre gratuite pour les projets personnels, dans les limites prévues par Vercel ([documentation officielle](https://vercel.com/docs/plans/hobby)). Aucun achat n'est demandé pour cette étape.
+## Structure
 
-## Lancer le prototype actuel
-
-Aucune installation n'est nécessaire : ouvrez simplement `index.html` dans un navigateur.
-
-## Structure actuelle
-
-- `index.html` — structure et contenu de la page.
+- `index.html` — page d'accueil et espace de création des dossiers.
 - `styles.css` — identité visuelle et mise en page responsive.
-- `app.js` — interface de conversation et dialogue guidé.\n- `api/chat.js` — fonction serveur sécurisée pour l'API OpenAI.
+- `app.js` — création, affichage, tâches, notes et stockage local facultatif.
+- `knowledge/` — premières fiches documentaires, conservées comme ressources à vérifier.
 
-## Principes de développement
+## Prochaines étapes
 
-- Pas d'achat de domaine ni d'hébergement avant la préparation du lancement.
-- Pas de clé API ou de secret dans le code public.
-- Pas d'apprentissage automatique à partir de conversations brutes.
-- Les informations sensibles doivent être sourcées, datées et vérifiées.
-- Les retours utilisateurs servent à détecter les erreurs, pas à établir seuls une vérité.
-- Aucun lancement public avant les tests, les vérifications de sécurité et la préparation de la confidentialité.
+1. Tester le parcours de création et de suivi sur ordinateur et mobile.
+2. Ajouter un vrai moteur de clarification qui distingue faits, hypothèses et questions ouvertes.
+3. Ajouter un générateur de plans d'action sourcés, avec statut de vérification des sources.
+4. Permettre l'export d'un dossier choisi par l'utilisateur.
+5. Étudier une synchronisation sécurisée uniquement après définition du modèle de données, des règles de confidentialité et des coûts.
+6. Ajouter des actions externes limitées, révocables et confirmées une par une.
 
 ## Avertissement
 
-Le prototype actuel fournit uniquement des pistes générales d'orientation. Il ne remplace pas un professionnel, une administration, un service d'urgence ou un conseil juridique personnalisé. Les informations devront être vérifiées et sourcées avant toute mise en production.
+CLAIR est un prototype en construction. Il ne remplace pas un professionnel, une administration, un service d'urgence ou un conseil personnalisé. Les décisions importantes et les échéances doivent être vérifiées auprès de sources compétentes.
