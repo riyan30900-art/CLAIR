@@ -1,0 +1,77 @@
+const { test, expect } = require("@playwright/test");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+});
+
+test("la page d'accueil présente clairement la promesse de CLAIR", async ({ page }) => {
+  await expect(page).toHaveTitle(/CLAIR/);
+  await expect(page.getByRole("heading", { name: /Un problème/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Qu'aimeriez-vous résoudre/i })).toBeVisible();
+  await expect(page.getByLabel(/Racontez-nous ce qui se passe/i)).toBeVisible();
+  await expect(page.getByText(/Aucune action externe sans votre accord/i)).toBeVisible();
+});
+
+test("un utilisateur peut créer un dossier et suivre ses tâches", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Je dois organiser mon déménagement et prévenir plusieurs organismes.");
+  await page.getByLabel(/Le sujet principal/i).selectOption("Vie quotidienne");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+
+  const card = page.locator(".dossier-card").first();
+  await expect(card).toBeVisible();
+  await expect(card.getByRole("heading", { name: /Je dois organiser mon déménagement/i })).toBeVisible();
+  await expect(page.locator("#dossier-count")).toHaveText("1 dossier");
+  await card.getByRole("button", { name: /Ouvrir le dossier/i }).click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: /Je dois organiser mon déménagement/i })).toBeVisible();
+  await expect(dialog.getByText(/Prochaines étapes/i)).toBeVisible();
+  await dialog.getByLabel(/Clarifier le résultat/i).check();
+  await expect(dialog.getByText("1/4")).toBeVisible();
+});
+
+test("les dossiers restent temporaires sans consentement au stockage local", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Préparer un rendez-vous important.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await expect(page.locator(".dossier-card")).toHaveCount(1);
+  await expect(page.locator("#creation-feedback")).toContainText(/cette session/i);
+  await page.reload();
+  await expect(page.locator(".dossier-card")).toHaveCount(0);
+});
+
+test("un dossier choisi pour l'enregistrement local survit au rechargement", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Suivre un contrat de location.");
+  await page.getByLabel(/Enregistrer ce dossier sur cet appareil/i).check();
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await expect(page.locator("#creation-feedback")).toContainText(/enregistré sur cet appareil/i);
+  await page.reload();
+  await expect(page.locator(".dossier-card")).toHaveCount(1);
+  await expect(page.locator("#dossier-count")).toHaveText("1 dossier");
+});
+
+test("le texte fourni par l'utilisateur est affiché sans exécuter de HTML", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill('<img src=x onerror="window.__clairXss=true">');
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await expect(page.locator(".dossier-card")).toContainText("<img");
+  await expect(page.locator(".dossier-card img")).toHaveCount(0);
+  expect(await page.evaluate(() => window.__clairXss)).toBeUndefined();
+});
+
+test("un utilisateur peut supprimer un dossier après confirmation", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Une situation à clôturer.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  page.on("dialog", dialog => dialog.accept());
+  await page.locator(".dossier-card").getByRole("button", { name: "Supprimer" }).click();
+  await expect(page.locator(".dossier-card")).toHaveCount(0);
+  await expect(page.locator("#creation-feedback")).toContainText(/supprimé/i);
+});
+
+test("le parcours de création reste utilisable sur un petit écran", async ({ page, isMobile }) => {
+  if (!isMobile) test.skip();
+  await expect(page.getByRole("heading", { name: /Qu'aimeriez-vous résoudre/i })).toBeVisible();
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("J'ai besoin d'aide pour planifier mes démarches.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await expect(page.locator(".dossier-card")).toHaveCount(1);
+});
