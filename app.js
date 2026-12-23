@@ -86,18 +86,11 @@ function renderDossiers() {
     </article>`;
   }).join("");
 }
-function makeInitialTasks(domain, priority) {
-  const tasks = [
-    { text: "Clarifier le résultat que je souhaite obtenir", done: false },
-    { text: "Rassembler les informations et documents utiles", done: false },
-    { text: "Identifier la prochaine personne ou organisation à contacter", done: false },
-    { text: "Définir une prochaine action et une date de suivi", done: false }
+function makeInitialTasks() {
+  return [
+    { text: "Préciser ce que je souhaite obtenir", done: false },
+    { text: "Ajouter les informations importantes au fil de l'eau", done: false }
   ];
-  if (priority !== "Pas de date précise") tasks.unshift({ text: "Vérifier s'il existe une échéance ou une urgence réelle", done: false });
-  if (domain === "Démarches administratives" || domain === "Argent et contrats") {
-    tasks.push({ text: "Vérifier les informations auprès d'une source ou d'un interlocuteur officiel", done: false });
-  }
-  return tasks;
 }
 function createDossier(event) {
   event.preventDefault();
@@ -114,7 +107,7 @@ function createDossier(event) {
     domain: domainInput.value,
     priority: priorityInput.value,
     createdAt: new Date().toISOString(),
-    tasks: makeInitialTasks(domainInput.value, priorityInput.value),
+    tasks: makeInitialTasks(),
     notes: []
   };
   dossiers.unshift(dossier);
@@ -225,6 +218,11 @@ function deleteDossier(id) {
   feedback.textContent = "Le dossier a été supprimé de cet espace.";
 }
 form.addEventListener("submit", createDossier);
+document.querySelector("#help-explain").addEventListener("click", () => {
+  descriptionInput.value = "Je ne sais pas exactement comment expliquer ma situation.\n\nCe qui s'est passé : \n\nCe qui m'inquiète ou me bloque : \n\nCe que j'aimerais obtenir : ";
+  descriptionInput.focus();
+  descriptionInput.setSelectionRange(descriptionInput.value.length, descriptionInput.value.length);
+});
 
 taskOverview.addEventListener("change", event => {
   const checkbox = event.target.closest("[data-complete-task]");
