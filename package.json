@@ -1,0 +1,13 @@
+{
+  "name": "clair",
+  "version": "0.2.0",
+  "private": true,
+  "description": "CLAIR — copilote du quotidien",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
