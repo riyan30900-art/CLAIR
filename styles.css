@@ -132,3 +132,5 @@
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.prototype-label{display:inline-flex;margin-top:12px;padding:7px 10px;border:1px solid #dfe9df;border-radius:5px;background:#f2f6f1;color:#6b816e;font:700 9px Manrope,sans-serif;letter-spacing:1px}
