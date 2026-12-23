@@ -134,3 +134,16 @@
 }
 
 .prototype-label{display:inline-flex;margin-top:12px;padding:7px 10px;border:1px solid #dfe9df;border-radius:5px;background:#f2f6f1;color:#6b816e;font:700 9px Manrope,sans-serif;letter-spacing:1px}
+
+
+/* Vue transversale des tâches */
+.tasks-overview-section{max-width:1120px;margin:auto;padding:45px 34px 70px}
+.task-overview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.task-overview-row{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.task-overview-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;color:#4f5f54}
+.task-overview-check input{width:18px;height:18px;margin:1px 0 0;accent-color:#63876b;flex:0 0 auto}
+.task-overview-check:has(input:checked) span{text-decoration:line-through;color:#9ba59d}
+.task-overview-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #eef1ed;padding-top:9px}
+.task-overview-meta>span{font-size:11px;color:#8b978e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-overview-meta button{flex:0 0 auto}
+@media(max-width:760px){.tasks-overview-section{padding:42px 18px}.task-overview-list{grid-template-columns:1fr}}
