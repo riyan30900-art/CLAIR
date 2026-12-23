@@ -29,7 +29,7 @@ test("un utilisateur peut créer un dossier et suivre ses tâches", async ({ pag
   await expect(dialog.getByRole("heading", { name: /Je dois organiser mon déménagement/i })).toBeVisible();
   await expect(dialog.getByText(/Prochaines étapes/i)).toBeVisible();
   await dialog.getByLabel(/Clarifier le résultat/i).check();
-  await expect(dialog.getByText("1/4")).toBeVisible();
+  await expect(dialog.getByText("1/5")).toBeVisible();
 });
 
 test("les dossiers restent temporaires sans consentement au stockage local", async ({ page }) => {
