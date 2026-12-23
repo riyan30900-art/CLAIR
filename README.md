@@ -19,6 +19,8 @@ Le projet est en phase de cadrage et de construction. Il n'est pas encore prêt 
 - [Sécurité, confidentialité et confiance](SAFETY_AND_TRUST.md) — règles de fiabilité, données personnelles et apprentissage contrôlé.
 - [Feuille de route technique](TECHNICAL_ROADMAP.md) — étapes d'architecture et décisions encore ouvertes.
 - [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
+- [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
+- [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
 
 ## Lancer le prototype actuel
 
