@@ -16,7 +16,16 @@ Principes non négociables :
 - aucune promesse de résultat et aucune substitution à un professionnel compétent ;
 - collecte minimale de données personnelles.
 
-## 2. Parcours principal
+## 2. Principes d'expérience utilisateur
+
+- L'accueil commence par une seule invitation : raconter la situation. Le titre est facultatif ; le choix d'un domaine ou d'une priorité ne doit jamais bloquer le récit.
+- Les mots visibles dans l'interface parlent de « situation » et de « prochaines étapes ». Le terme technique « dossier » reste secondaire et ne doit pas être une notion que l'utilisateur doit comprendre.
+- Une situation suivie est un espace de continuité : récit, résumé confirmé, éléments utiles, étapes choisies, documents, échanges et historique. Elle ne doit pas être une simple carte avec une liste artificielle de tâches.
+- Aucune étape ne doit être présentée comme une recommandation personnalisée tant que CLAIR n'a pas réellement analysé la situation. Les étapes génériques doivent être clairement identifiées comme des repères modifiables.
+- Le parcours doit être progressif : une question utile à la fois, possibilité de passer, corriger ou dire « je ne sais pas ».
+- Le produit doit fonctionner sans compte au départ, avec stockage local facultatif et explication compréhensible de ses conséquences.
+
+## 3. Parcours principal
 
 1. **Commencer où en est la personne** : elle peut décrire clairement le problème, raconter un événement dans le désordre, exprimer une inquiétude ou dire qu'elle ne sait pas comment expliquer.
 2. **Aider à raconter** : si le problème est flou, CLAIR propose des amorces simples (« Que s'est-il passé ? », « Qu'est-ce qui vous inquiète ? », « Quel est le dernier événement ? ») au lieu d'exiger une description précise.
@@ -26,7 +35,7 @@ Principes non négociables :
 6. **Agir** : il propose une liste d'étapes concrètes et, lorsque pertinent, un modèle de courrier à relire.
 7. **Vérifier** : il invite l'utilisateur à confirmer ou corriger le résumé et à consulter les sources citées.
 
-## 3. Domaines initiaux
+## 4. Domaines initiaux
 
 - Logement : bail, dépôt de garantie, loyer, charges, réparations, voisinage, expulsion.
 - Travail : contrat, rémunération, temps de travail, congés, santé et sécurité, rupture.
@@ -37,7 +46,7 @@ Principes non négociables :
 
 Les catégories sont un point de départ, pas une limite : une situation peut relever de plusieurs domaines.
 
-## 4. Fonctionnalités attendues
+## 5. Fonctionnalités attendues
 
 ### Version publique initiale
 - accueil expliquant clairement le service et ses limites ;
@@ -61,7 +70,7 @@ Les catégories sont un point de départ, pas une limite : une situation peut re
 - alertes de délais uniquement si les données nécessaires sont fiables et que l'utilisateur active explicitement cette fonction ;
 - langues supplémentaires et accessibilité renforcée.
 
-## 5. Format standard d'une réponse
+## 6. Format standard d'une réponse
 
 1. **Ce que je comprends** — résumé neutre des faits.
 2. **Ce qui compte dans votre situation** — points à vérifier et éventuels délais.
@@ -72,7 +81,7 @@ Les catégories sont un point de départ, pas une limite : une situation peut re
 
 Ne pas afficher toutes les rubriques si elles ne sont pas pertinentes. Éviter les longs blocs de texte.
 
-## 6. Exigences de qualité
+## 7. Exigences de qualité
 
 - L'assistant distingue les faits fournis, les hypothèses et les informations vérifiées.
 - Il ne fabrique jamais une règle, un article, un délai, une adresse, un numéro ou une source.
@@ -82,7 +91,7 @@ Ne pas afficher toutes les rubriques si elles ne sont pas pertinentes. Éviter l
 - Il ne prend aucune décision ni démarche à la place de l'utilisateur sans consentement explicite et mécanisme sécurisé.
 - Les réponses sensibles doivent être revues par des personnes compétentes avant leur publication dans la base de connaissances.
 
-## 7. Mesures de réussite
+## 8. Mesures de réussite
 
 - l'utilisateur comprend la prochaine étape ;
 - les sources sont pertinentes, accessibles et à jour ;
