@@ -85,6 +85,10 @@ test("un utilisateur peut exporter un dossier lisible", async ({ page }) => {
   await page.getByRole("button", { name: /Exporter mon dossier/i }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^clair-dossier-.*\.txt$/);
+  const file = await download.path();
+  const content = await fs.readFile(file, "utf8");
+  expect(content.charCodeAt(0)).toBe(0xfeff);
+  expect(content).toContain("DOSSIER CLAIR\\n");
 });
 
 test("désactiver le stockage supprime la copie locale après confirmation", async ({ page }) => {
