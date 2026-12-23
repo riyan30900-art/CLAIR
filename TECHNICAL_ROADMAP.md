@@ -44,14 +44,19 @@ Aucune réponse juridique ou administrative sensible ne doit être publiée sans
 
 Aucun projet cloud ne sera créé et aucune dépense engagée sans validation du propriétaire du projet.
 
-## Étape 4 — IA
+## Étape 4 — IA (premier branchement préparé)
 
+- interface de conversation connectée à /api/chat ;
+- fonction serveur Vercel api/chat.js utilisant l'API Responses ;
+- activation effective conditionnée au déploiement Vercel et à la configuration de OPENAI_API_KEY ;
 - appels au modèle exclusivement depuis le serveur ;
 - clé API stockée dans les secrets de l'environnement ;
 - instructions strictes sur les sources, les incertitudes et les urgences ;
 - récupération de connaissances vérifiées (RAG) plutôt que réentraînement automatique ;
 - tests de non-régression sur un jeu de situations représentatives ;
 - limites de coût, quotas et arrêt d'urgence.
+
+Le premier branchement permet de tester le dialogue et les questions de clarification. Il ne comprend pas encore de RAG, de recherche documentaire ou de citations automatiques. Ne pas l'utiliser comme source autonome pour une décision juridique ou administrative.
 
 ## Étape 5 — Pré-lancement
 
