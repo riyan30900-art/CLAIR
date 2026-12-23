@@ -1,105 +1,119 @@
-# CLAIR — Feuille de route technique
+# CLAIR — Architecture produit et feuille de route
 
-## Principe
+## Positionnement
 
-Construire par étapes, sans achat prématuré de domaine ou d'hébergement. Le dépôt GitHub reste la source de vérité du code. Les services payants ne seront choisis qu'après validation du besoin, des coûts et des conditions.
+**CLAIR est un assistant personnel qui aide à résoudre les problèmes du quotidien et peut préparer ou effectuer certaines tâches avec l'autorisation explicite de l'utilisateur.**
 
-## Étape 0 — Cadrage (en cours)
+Promesse : comprendre une situation, transformer le problème en plan d'action, préparer les démarches et garder le fil jusqu'à la prochaine étape.
 
-- cahier des charges produit ;
-- parcours utilisateurs ;
-- exigences de sécurité et de confidentialité ;
-- plan de tests et critères d'acceptation.
+## Architecture fonctionnelle
 
-## Étape 1 — Prototype front-end fiable
+### 1. Comprendre
+- récit libre, sans catégorie obligatoire ;
+- questions de clarification courtes, une par une ;
+- distinction entre faits rapportés, suppositions, inquiétudes et éléments inconnus ;
+- détection des urgences et orientation humaine lorsque nécessaire.
 
-- conserver une interface légère et responsive ;
-- séparer les contenus, règles de dialogue et composants d'interface ;
-- améliorer la gestion des erreurs et des états vides ;
-- ajouter des tests automatisés aux règles de base ;
-- vérifier l'accessibilité clavier et les petits écrans.
+### 2. Analyser
+- résumé modifiable et confirmé par l'utilisateur ;
+- informations manquantes ;
+- options possibles et conséquences à vérifier ;
+- sources, date de consultation, niveau de confiance et limites.
 
-## Étape 2 — Base de connaissances vérifiée
+### 3. Organiser
+- un dossier par situation ;
+- objectifs, tâches, échéances, documents utiles et personnes/organismes concernés ;
+- état de chaque tâche ;
+- notes de suivi et historique des changements.
 
-Modèle de connaissance envisagé :
-- domaine et sujet ;
-- question ou situation concernée ;
-- réponse validée ;
-- conditions et exceptions ;
-- source officielle ;
-- date de vérification et date de prochaine revue ;
-- statut : brouillon, en revue, publié, retiré ;
-- version et historique des changements.
+### 4. Préparer
+- brouillons de courriers, emails et messages ;
+- listes de pièces ;
+- formulaires préparatoires ;
+- comparatifs et calendriers.
 
-Aucune réponse juridique ou administrative sensible ne doit être publiée sans validation et source traçable.
+### 5. Agir avec autorisation
+- afficher précisément l'action, le destinataire et le contenu ;
+- demander une validation explicite juste avant l'envoi ou la soumission ;
+- ne jamais envoyer, acheter, réserver, annuler, publier ou transmettre un document sans accord ;
+- conserver une trace de l'action confirmée ;
+- proposer une annulation ou un moyen de correction lorsque possible.
 
-## Étape 3 — Backend et données
+### 6. Suivre
+- ajouter une réponse reçue ou un événement nouveau ;
+- mettre à jour le résumé et les tâches ;
+- signaler les échéances à revérifier ;
+- conserver la continuité du dossier sans prétendre qu'une démarche a réussi avant confirmation.
 
-Évaluer une base PostgreSQL managée (Supabase envisagé) et un backend avec fonctions serveur.
-- définir les tables et droits d'accès avant de stocker des données ;
-- activer RLS sur toutes les tables exposées ;
-- garder les clés privilégiées uniquement côté serveur ;
-- prévoir limitation de débit, validation, journalisation et sauvegardes ;
-- ne collecter aucun historique nominatif par défaut.
+## Modules de navigation envisagés
 
-Aucun projet cloud ne sera créé et aucune dépense engagée sans validation du propriétaire du projet.
+- Accueil / nouvel objectif
+- Mes dossiers
+- Mes tâches
+- Documents et brouillons
+- Sources et ressources
+- Paramètres / confidentialité
 
-## Étape 4 — Assistant intelligent (à réévaluer, sans dépense)
+Les domaines sont des repères facultatifs : vie quotidienne ; travail et carrière ; argent et contrats ; famille et entourage ; démarches ; projets et décisions.
 
-- interface de conversation connectée à /api/chat ;
-- fonction serveur Vercel api/chat.js utilisant l'API Responses ;
-- activation effective conditionnée au déploiement Vercel et à la configuration de OPENAI_API_KEY ;
-- appels au modèle exclusivement depuis le serveur ;
-- clé API stockée dans les secrets de l'environnement ;
-- instructions strictes sur les sources, les incertitudes et les urgences ;
-- récupération de connaissances vérifiées (RAG) plutôt que réentraînement automatique ;
-- tests de non-régression sur un jeu de situations représentatives ;
-- limites de coût, quotas et arrêt d'urgence.
+## Architecture technique progressive
 
-Le premier branchement permet de tester le dialogue et les questions de clarification. Il ne comprend pas encore de RAG, de recherche documentaire ou de citations automatiques. Ne pas l'utiliser comme source autonome pour une décision juridique ou administrative.
+### Version actuelle — prototype statique
+- HTML, CSS, JavaScript ;
+- création de dossier ;
+- tâches génériques modifiables ;
+- notes de suivi ;
+- mémoire de session par défaut ;
+- stockage local facultatif activé par consentement ;
+- aucune IA distante, aucun compte, aucun backend et aucune action externe.
 
-## Étape 5 — Pré-lancement
+### Prochaine version — moteur d'accompagnement
+- moteur de dialogue séparé de l'interface ;
+- schéma de dossier stable et versionné ;
+- clarification progressive ;
+- plan d'action adapté par règles explicites ;
+- fiches de connaissance sourcées et datées ;
+- export local du dossier ;
+- tests de scénarios et tests d'accessibilité.
 
-- tests fonctionnels, sécurité, accessibilité et performance ;
-- revue des contenus et sources ;
-- revue juridique/RGPD ;
-- politique de conservation et procédure d'incident ;
-- choix du fournisseur, du domaine et de l'hébergement ;
-- surveillance et plan de retour arrière.
+### Version ultérieure — services connectés
+À étudier seulement après validation du besoin :
+- comptes et synchronisation multi-appareils ;
+- stockage chiffré et contrôle d'accès ;
+- traitement de documents avec masquage des données sensibles ;
+- recherche web et bases documentaires vérifiées ;
+- intégrations email, calendrier et démarches partenaires ;
+- exécution d'actions avec consentement granulaire.
 
-## Décisions non prises
+## Confidentialité et sécurité
 
-- fournisseur d'hébergement et région ;
-- fournisseur et modèle IA ;
-- création de comptes utilisateurs ;
-- dépôt de documents ;
-- conservation de conversations ;
-- modèle économique.
+- minimisation des données ;
+- session seule par défaut ;
+- stockage local uniquement après choix explicite ;
+- information claire sur le fait qu'un appareil partagé expose les données locales ;
+- possibilité de supprimer/exporter les dossiers ;
+- pas de collecte de secrets, mots de passe ou numéros bancaires complets ;
+- pas d'envoi à un modèle externe sans information et accord appropriés ;
+- aucune action externe silencieuse ;
+- données sensibles et décisions à fort enjeu : contrôle humain, sources officielles et limites explicites.
 
-Ces choix restent ouverts tant que les exigences, coûts et risques n'ont pas été évalués.- version actuelle : assistant d'orientation local, déterministe, exécuté dans le navigateur ;
-- aucune clé API, aucun appel à un modèle payant et aucun stockage serveur des conversations ;
-- règles de tri et questions de clarification à améliorer progressivement ;
-- constitution d'une base documentaire structurée, avec sources, dates de vérification et statut éditorial ;
-- éventuelle intégration d'un modèle IA uniquement après étude des solutions gratuites, de la confidentialité et des coûts, et après accord explicite du propriétaire du projet.
+## Critères d'acceptation du prototype
 
-Le moteur actuel ne constitue pas une IA conversationnelle : il utilise des mots-clés et des parcours guidés. Il ne doit pas être présenté comme capable de comprendre toutes les situations.
+- créer un dossier avec ou sans titre ;
+- voir le dossier dans la liste ;
+- ouvrir et consulter son résumé ;
+- ajouter, cocher et décocher des tâches ;
+- ajouter des notes ;
+- supprimer un dossier ;
+- conserver les données après rechargement seulement si l'utilisateur a choisi le stockage local ;
+- afficher clairement les limites du prototype ;
+- fonctionner sur mobile et clavier.
 
-## Étape 5 — Pré-lancement
+## Hors périmètre actuel
 
-- tests fonctionnels, sécurité, accessibilité et performance ;
-- revue des contenus et sources ;
-- revue juridique/RGPD ;
-- politique de conservation et procédure d'incident ;
-- choix du fournisseur, du domaine et de l'hébergement ;
-- surveillance et plan de retour arrière.
-
-## Décisions non prises
-
-- fournisseur d'hébergement et région ;
-- fournisseur et modèle IA ;
-- création de comptes utilisateurs ;
-- dépôt de documents ;
-- conservation de conversations ;
-- modèle économique.
-
-Ces choix restent ouverts tant que les exigences, coûts et risques n'ont pas été évalués.
+- aucune promesse de résolution automatique ;
+- aucune IA conversationnelle active ;
+- aucun envoi d'email ou de formulaire ;
+- aucun accès aux comptes personnels ;
+- aucune synchronisation cloud ;
+- aucun coût ou abonnement ajouté.
