@@ -67,6 +67,6 @@ Ne pas bloquer. Revenir à un événement concret : « Qu'est-ce qui s'est pass�
 
 ## État de l'implémentation
 
-Le prototype web comprend désormais un parcours guidé de démonstration en quatre étapes : repère de situation, récit libre, inquiétude principale, puis éventuel délai ou urgence. Il permet de passer une question, de revenir à la précédente et affiche un résumé des réponses.
+Le site utilise désormais un assistant d'orientation local, sans appel à une API externe. Il repère certains mots-clés dans le premier récit, propose une question adaptée au domaine probable, demande un détail libre puis vérifie si une échéance ou une urgence est signalée. Il affiche ensuite une première orientation et des liens institutionnels.
 
-Ce parcours est actuellement déterministe et local au navigateur : il ne comprend pas réellement les réponses et ne constitue pas encore une conversation IA. L'intégration future devra connecter le dialogue à la base de connaissances, à un moteur de recherche documentaire et à des règles de sécurité. Ne pas présenter la démonstration comme une analyse personnalisée.
+Ce moteur est déterministe : il ne comprend pas librement le langage et peut ne pas reconnaître une formulation inhabituelle. Il ne doit pas être présenté comme une IA ni comme une analyse juridique individualisée. Les messages restent dans la mémoire de la page et ne sont pas transmis à un service d'IA par le dialogue actuel. Les réponses et les fiches documentaires doivent être enrichies et vérifiées avant une ouverture publique.
