@@ -49,10 +49,11 @@
       </div>
       <div class="assistant-panel">
         <div class="assistant-intro"><div class="assistant-avatar">c.</div><div><b>Votre espace CLAIR</b><small>Je suis là pour vous guider.</small></div><span class="online-dot"></span></div>
+        <div class="uncertain-entry"><span class="uncertain-icon">✳</span><div><b>Difficile de mettre des mots sur votre problème ?</b><small>Ce n'est pas grave. Je peux vous poser quelques questions simples pour comprendre avec vous.</small></div><button id="guided-start" type="button">Aidez-moi à expliquer <span>→</span></button></div>
         <label class="sr-only" for="problem">Décrivez votre problème</label>
         <textarea id="problem" rows="3" placeholder="Ex. : Mon propriétaire ne veut pas me rendre ma caution…"></textarea>
         <div class="input-bottom"><span>Ne partagez pas de données sensibles (mot de passe, coordonnées bancaires…).</span><button id="send" class="send-button">Analyser ma situation <span>→</span></button></div>
-        <div id="response" class="response" aria-live="polite" hidden></div>
+        <div id="guided-dialogue" class="guided-dialogue" aria-live="polite" hidden></div><div id="response" class="response" aria-live="polite" hidden></div>
       </div>
       <div class="quick-label">OU CHOISISSEZ UN DOMAINE</div>
       <div class="quick-domains">
