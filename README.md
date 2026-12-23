@@ -8,7 +8,7 @@ CLAIR est un projet d'assistant grand public qui aide à comprendre les problèm
 
 ## État du projet
 
-Le dépôt contient actuellement un prototype front-end responsive, sans serveur ni IA connectée. Un parcours guidé de démonstration aide désormais les personnes qui ne savent pas comment formuler leur problème. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
+Le dépôt contient actuellement un prototype front-end responsive, avec une interface de conversation et une fonction serveur préparée pour l'IA ; l'activation réelle nécessite le déploiement du backend et une clé API secrète. Un parcours guidé de démonstration aide désormais les personnes qui ne savent pas comment formuler leur problème. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
 
 Le projet est en phase de cadrage et de construction. Une première base documentaire est désormais créée avec trois fiches de travail (logement, travail et consommation), toutes au statut « brouillon documenté ». Le site reste un prototype : aucune IA n'est encore connectée et il n'est pas prêt pour un lancement public.
 
@@ -30,7 +30,7 @@ Le projet est en phase de cadrage et de construction. Une première base documen
 - [Salaire impayé ou versé en retard](knowledge/cards/travail/salaire-impaye-ou-en-retard.md)
 - [Produit défectueux et garantie légale de conformité](knowledge/cards/consommation/produit-defectueux-garantie-conformite.md)
 
-## Lancer le prototype actuel
+## Déploiement de l'assistant IA\n\nLe front-end statique seul sur GitHub Pages ne peut pas exécuter la fonction serveur. Le projet comprend une fonction Vercel `api/chat.js` utilisant l'API Responses d'OpenAI. Pour activer l'assistant :\n\n1. Importer ce dépôt dans Vercel.\n2. Ajouter `OPENAI_API_KEY` dans les variables d'environnement Vercel (ne jamais la mettre dans le code ou dans GitHub).\n3. Déployer le projet ; l'URL Vercel servira le site et `/api/chat`.\n4. Facultativement définir `OPENAI_MODEL` ; par défaut le backend utilise `gpt-6.3-astra`.\n\nL'utilisation de l'API OpenAI est facturée séparément de ChatGPT. Le prototype IA ne dispose pas encore du RAG ni d'une recherche de sources en direct : il sert d'abord à tester la qualité du dialogue et de la clarification.\n\n## Lancer le prototype actuel
 
 Aucune installation n'est nécessaire : ouvrez simplement `index.html` dans un navigateur.
 
@@ -38,7 +38,7 @@ Aucune installation n'est nécessaire : ouvrez simplement `index.html` dans un n
 
 - `index.html` — structure et contenu de la page.
 - `styles.css` — identité visuelle et mise en page responsive.
-- `app.js` — interactions du prototype et premières règles d'orientation.
+- `app.js` — interface de conversation et dialogue guidé.\n- `api/chat.js` — fonction serveur sécurisée pour l'API OpenAI.
 
 ## Principes de développement
 
