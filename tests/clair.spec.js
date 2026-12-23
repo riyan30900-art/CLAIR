@@ -10,15 +10,14 @@ test.beforeEach(async ({ page }) => {
 test("la page d'accueil présente clairement la promesse de CLAIR", async ({ page }) => {
   await expect(page).toHaveTitle(/CLAIR/);
   await expect(page.getByRole("heading", { name: /Un problème/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /Qu'aimeriez-vous résoudre/i })).toBeVisible();
-  await expect(page.getByLabel(/Racontez-nous ce qui se passe/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Qu'est-ce qui vous arrive/i })).toBeVisible();
+  await expect(page.getByLabel(/Expliquez ce qui se passe/i)).toBeVisible();
   await expect(page.getByText(/Aucune action externe sans votre accord/i)).toBeVisible();
 });
 
 test("un utilisateur peut créer un dossier et suivre ses tâches", async ({ page }) => {
   await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Je dois organiser mon déménagement et prévenir plusieurs organismes.");
-  await page.getByLabel(/Le sujet principal/i).selectOption("Vie quotidienne");
-  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await page.getByRole("button", { name: /Créer mon espace de suivi/i }).click();
 
   const card = page.locator(".dossier-card").first();
   await expect(card).toBeVisible();
@@ -30,7 +29,7 @@ test("un utilisateur peut créer un dossier et suivre ses tâches", async ({ pag
   await expect(dialog.getByRole("heading", { name: /Je dois organiser mon déménagement/i })).toBeVisible();
   await expect(dialog.getByText(/Prochaines étapes/i)).toBeVisible();
   await dialog.getByLabel(/Clarifier le résultat/i).check();
-  await expect(dialog.getByText("1/5")).toBeVisible();
+  await expect(dialog.getByText("1/2")).toBeVisible();
 });
 
 test("les dossiers restent temporaires sans consentement au stockage local", async ({ page }) => {
@@ -107,9 +106,9 @@ test("les prochaines étapes regroupent les tâches de tous les dossiers", async
   await page.getByRole("button", { name: /Créer mon dossier/i }).click();
   const firstTask = page.locator(".task-overview-row").first();
   await expect(firstTask).toBeVisible();
-  await expect(page.locator("#task-count")).toHaveText("5 étapes");
+  await expect(page.locator("#task-count")).toHaveText("2 étapes");
   await firstTask.locator('input[type="checkbox"]').click();
-  await expect(page.locator("#task-count")).toHaveText("4 étapes");
+  await expect(page.locator("#task-count")).toHaveText("1 étape");
 });
 
 
@@ -133,4 +132,13 @@ test("l'interface ne déborde pas sur un écran de 320 pixels", async ({ page })
     page: document.documentElement.scrollWidth
   }));
   expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+
+test("la personne qui ne sait pas expliquer peut être guidée pour commencer", async ({ page }) => {
+  await page.getByRole("button", { name: /Je ne sais pas comment expliquer/i }).click();
+  const field = page.getByLabel(/Expliquez ce qui se passe/i);
+  await expect(field).toContainText("");
+  await expect(field).toHaveValue(/Je ne sais pas exactement comment expliquer ma situation/);
+  await expect(field).toHaveValue(/Ce qui m'inquiète ou me bloque/);
 });
