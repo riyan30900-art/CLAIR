@@ -13,6 +13,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#nouveau-dossier">Aller directement au formulaire</a>
   <header class="topbar">
     <a class="brand" href="#" aria-label="CLAIR, accueil"><span class="brand-mark">c.</span><span>CLAIR</span></a>
     <nav aria-label="Navigation principale">
@@ -74,7 +75,7 @@
 
     <section class="dossiers-section" id="mes-dossiers">
       <div class="section-kicker">GARDER LE FIL</div>
-      <div class="section-title-row"><div><h2>Mes dossiers</h2><p>Retrouvez les situations que vous avez commencé à organiser sur cet appareil.</p></div><span class="count-pill" id="dossier-count">0 dossier</span></div>
+      <div class="section-title-row"><div><h2>Mes dossiers</h2><p>Retrouvez les situations que vous avez commencé à organiser sur cet appareil.</p></div><span class="count-pill" id="dossier-count" aria-live="polite">0 dossier</span></div>
       <div id="dossier-list" class="dossier-list">
         <div class="empty-state"><span>◎</span><b>Votre espace est prêt.</b><p>Créez un premier dossier pour retrouver ici vos situations et leurs prochaines étapes.</p></div>
       </div>
@@ -109,7 +110,7 @@
   </main>
   <footer><a class="brand" href="#"><span class="brand-mark">c.</span><span>CLAIR</span></a><span>Votre copilote du quotidien.</span><span>© 2026 CLAIR · Prototype en construction</span></footer>
 
-  <dialog id="dossier-dialog" class="dossier-dialog">
+  <dialog id="dossier-dialog" class="dossier-dialog" aria-labelledby="dossier-dialog-title">
     <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Fermer">×</button></form>
     <div id="dialog-content"></div>
   </dialog>
