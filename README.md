@@ -21,6 +21,7 @@ Le projet est en phase de cadrage et de construction. Une première base documen
 - [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
 - [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
 - [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
+- [Premier branchement IA](AI_INTEGRATION.md) — architecture, activation et limites du premier assistant conversationnel.
 - [Dialogue guidé](GUIDED_DIALOGUE.md) — aide à la formulation des problèmes difficiles à expliquer.
 - [Base de connaissances](knowledge/README.md) — organisation et règles éditoriales des fiches pratiques.
 
