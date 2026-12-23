@@ -23,8 +23,11 @@ Le site contient un prototype front-end responsive avec :
 - création d'un dossier à partir d'un récit libre ;
 - choix facultatif d'un domaine et d'une priorité ;
 - génération d'une première liste générique de tâches ;
-- suivi des tâches et ajout de notes ;
-- suppression d'un dossier ;
+- vue d'ensemble des prochaines étapes, toutes situations confondues ;
+- suivi des tâches depuis le dossier ou la vue d'ensemble ;
+- ajout de notes de suivi ;
+- suppression d'un dossier après confirmation ;
+- export d'un dossier au format texte UTF-8 ;
 - conservation en mémoire de session par défaut ;
 - enregistrement dans le navigateur uniquement si l'utilisateur coche explicitement cette option.
 
@@ -38,6 +41,20 @@ Le site contient un prototype front-end responsive avec :
 - Les données locales peuvent être accessibles à une autre personne utilisant le même profil de navigateur ; ne pas activer l'enregistrement sur un appareil partagé.
 - Ne pas saisir de mots de passe, données bancaires complètes ou informations médicales détaillées.
 - Aucune action externe ne doit être réalisée sans présentation de l'action et validation explicite.
+
+## Tests automatisés
+
+Les tests navigateur utilisent Playwright sur Chromium desktop et un format mobile émulé. Ils vérifient notamment la création et la suppression de dossiers, le consentement au stockage local, la protection contre l'injection HTML, le suivi des tâches, l'export du dossier, la navigation clavier et l'affichage sur petit écran.
+
+Pour lancer les tests en local (Node.js requis) :
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+Une intégration continue GitHub Actions lance également ces tests à chaque mise à jour de la branche principale et lors des pull requests.
 
 ## Technologies et coûts
 
