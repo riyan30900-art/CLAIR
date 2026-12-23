@@ -13,16 +13,16 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#nouveau-dossier">Aller directement au formulaire</a>
+  <a class="skip-link" href="#nouveau-dossier">Aller directement à votre situation</a>
   <header class="topbar">
     <a class="brand" href="#" aria-label="CLAIR, accueil"><span class="brand-mark">c.</span><span>CLAIR</span></a>
     <nav aria-label="Navigation principale">
       <a href="#fonctionnement">Comment ça marche</a>
       <a href="#espaces">Ce que je peux faire</a>
-      <a href="#mes-taches">Mes tâches</a>
-      <a href="#mes-dossiers">Mes dossiers</a>
+      <a href="#mes-taches">Mes prochaines étapes</a>
+      <a href="#mes-dossiers">Mes situations</a>
     </nav>
-    <a class="top-cta" href="#nouveau-dossier">Créer un dossier <span aria-hidden="true">↗</span></a>
+    <a class="top-cta" href="#nouveau-dossier">Décrire ma situation <span aria-hidden="true">↗</span></a>
   </header>
 
   <main>
@@ -31,8 +31,8 @@
         <div class="eyebrow"><span class="pulse"></span> VOTRE COPILOTE DU QUOTIDIEN</div>
         <div class="prototype-label">PREMIÈRE VERSION · ESPACE DE SUIVI PERSONNEL</div>
         <h1>Un problème ?<br><span>On avance</span><br><em>ensemble.</em></h1>
-        <p class="hero-lead">Une démarche, un imprévu, une décision difficile ou une tâche qui s'accumule ? Déposez votre situation, transformez-la en dossier, ajoutez vos étapes et gardez le fil. L'analyse automatique arrivera dans une prochaine version.</p>
-        <a class="primary-button" href="#nouveau-dossier">Commencer maintenant <span>→</span></a>
+        <p class="hero-lead">Une démarche, un imprévu, une décision difficile ? Racontez ce qui vous arrive, même si tout est confus. CLAIR vous aide aujourd'hui à garder une trace de votre situation et à organiser son suivi. L'analyse intelligente et les démarches assistées sont encore en construction.</p>
+        <a class="primary-button" href="#nouveau-dossier">Décrire ma situation <span>→</span></a>
         <div class="trust-note"><span class="shield">✓</span> Vous gardez le contrôle. Aucune action externe sans votre accord.</div>
       </div>
       <div class="hero-visual" aria-label="Illustration de l'accompagnement CLAIR">
@@ -48,27 +48,28 @@
     <section class="workspace-section" id="nouveau-dossier">
       <div class="section-kicker">VOTRE ESPACE PERSONNEL</div>
       <div class="assistant-heading">
-        <div><h2>Qu'aimeriez-vous résoudre ?</h2><p>Vous n'avez pas besoin de savoir par où commencer. Expliquez simplement la situation.</p></div>
+        <div><h2>Qu'est-ce qui vous arrive ?</h2><p>Commencez avec vos mots. Vous n'avez pas besoin de trouver la bonne catégorie ni de tout expliquer parfaitement.</p></div>
         <span class="step-tag">01 <i>/ 03</i></span>
       </div>
       <div class="workspace-grid">
         <form class="create-panel" id="dossier-form">
-          <label for="dossier-title">Donnez un titre à votre situation <span>(facultatif)</span></label>
+          <label for="dossier-title">Donnez un nom à cette situation <span>(facultatif)</span></label>
           <input id="dossier-title" maxlength="80" placeholder="Ex. : Organiser mon déménagement">
-          <label for="dossier-description">Racontez-nous ce qui se passe</label>
-          <textarea id="dossier-description" rows="5" required placeholder="Écrivez comme vous le feriez à un proche. Même si votre histoire est désordonnée, ce n'est pas grave…"></textarea>
-          <div class="form-pair">
+          <label for="dossier-description">Expliquez ce qui se passe</label>
+          <button type="button" class="small-text help-explain" id="help-explain">Je ne sais pas comment expliquer</button>
+          <textarea id="dossier-description" rows="5" required placeholder="Vous pouvez raconter les événements dans le désordre, dire ce qui vous inquiète ou simplement écrire « je ne sais pas quoi faire »…"></textarea>
+          <div class="form-pair" hidden>
             <div><label for="dossier-domain">Le sujet principal</label><select id="dossier-domain"><option value="À déterminer">Je ne sais pas encore</option><option>Vie quotidienne</option><option>Travail et carrière</option><option>Argent et contrats</option><option>Famille et entourage</option><option>Démarches administratives</option><option>Projets et décisions</option><option>Autre</option></select></div>
             <div><label for="dossier-priority">Quand faut-il agir ?</label><select id="dossier-priority"><option value="À déterminer">Je ne sais pas</option><option value="Dès que possible">Dès que possible</option><option value="Cette semaine">Cette semaine</option><option value="Pas de date précise">Pas de date précise</option></select></div>
           </div>
-          <label class="consent-row"><input id="save-local" type="checkbox"><span><b>Enregistrer ce dossier sur cet appareil</b><small>Facultatif. Il restera dans ce navigateur jusqu'à sa suppression. Ne cochez pas cette case sur un appareil partagé.</small></span></label>
-          <button class="primary-button form-submit" type="submit">Créer mon dossier <span>→</span></button>
+          <label class="consent-row"><input id="save-local" type="checkbox"><span><b>Retrouver cette situation sur cet appareil</b><small>Facultatif. Il restera dans ce navigateur jusqu'à sa suppression. Ne cochez pas cette case sur un appareil partagé.</small></span></label>
+          <button class="primary-button form-submit" type="submit">Créer mon espace de suivi <span>→</span></button>
           <p class="privacy-note">Prototype : vos informations ne sont pas envoyées à une IA ni à un serveur par cette page. Si vous choisissez l'enregistrement, elles sont conservées dans le stockage local de votre navigateur. Évitez les mots de passe, coordonnées bancaires et données médicales détaillées.</p>
         </form>
         <aside class="workspace-aside">
           <div class="aside-mark">✳</div>
-          <h3>Vous ne savez pas comment expliquer ?</h3>
-          <p>Vous pouvez commencer avec quelques phrases, puis compléter votre dossier à votre rythme. Cette première version ne comprend pas encore votre récit automatiquement : elle vous aide à organiser les informations et les étapes.</p>
+          <h3>Vous ne savez pas comment commencer ?</h3>
+          <p>Vous pouvez commencer par dire ce qui s'est passé, ce qui vous inquiète ou ce que vous aimeriez voir changer. La version actuelle ne comprend pas encore votre récit automatiquement : elle conserve votre situation et vous aide à suivre vos propres étapes.</p>
           <div class="aside-tip"><b>Pas besoin de jargon.</b><span>Un récit avec des oublis, des dates approximatives ou des émotions est un bon point de départ.</span></div>
         </aside>
       </div>
@@ -85,9 +86,9 @@
 
     <section class="dossiers-section" id="mes-dossiers">
       <div class="section-kicker">GARDER LE FIL</div>
-      <div class="section-title-row"><div><h2>Mes dossiers</h2><p>Retrouvez les situations que vous avez commencé à organiser sur cet appareil.</p></div><span class="count-pill" id="dossier-count" aria-live="polite">0 dossier</span></div>
+      <div class="section-title-row"><div><h2>Mes situations</h2><p>Retrouvez ici les problèmes ou projets que vous avez choisi de suivre.</p></div><span class="count-pill" id="dossier-count" aria-live="polite">0 dossier</span></div>
       <div id="dossier-list" class="dossier-list">
-        <div class="empty-state"><span>◎</span><b>Votre espace est prêt.</b><p>Créez un premier dossier pour retrouver ici vos situations et leurs prochaines étapes.</p></div>
+        <div class="empty-state"><span>◎</span><b>Votre espace est prêt.</b><p>Décrivez une situation pour la retrouver ici et garder le fil.</p></div>
       </div>
     </section>
 
@@ -96,7 +97,7 @@
       <h2>De la situation<br>à l'action concrète.</h2>
       <div class="steps-grid">
         <article class="step-card"><span class="step-number">01</span><div class="step-illustration lilac">✎</div><h3>Vous racontez</h3><p>Racontez la situation avec vos mots. Vous pourrez compléter les informations au fur et à mesure.</p></article>
-        <article class="step-card"><span class="step-number">02</span><div class="step-illustration green">⌕</div><h3>On organise</h3><p>Créez un dossier, ajoutez des étapes et cochez celles que vous avez terminées.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-illustration green">⌕</div><h3>On garde le fil</h3><p>Retrouvez votre situation, ajoutez vos propres étapes et notez les événements importants.</p></article>
         <article class="step-card"><span class="step-number">03</span><div class="step-illustration orange">➜</div><h3>Vous décidez</h3><p>Vous gardez la main sur les démarches. Cette version ne contacte aucun organisme et n'envoie aucun document.</p></article>
       </div>
     </section>
@@ -115,7 +116,7 @@
     </section>
 
     <section class="closing">
-      <div class="closing-symbol">✳</div><h2>Vous n'avez pas<br>à tout gérer seul.</h2><p>Un problème à la fois. Une prochaine étape à la fois.</p><a href="#nouveau-dossier" class="primary-button">Créer mon premier dossier <span>→</span></a>
+      <div class="closing-symbol">✳</div><h2>Vous n'avez pas<br>à tout gérer seul.</h2><p>Un problème à la fois. Une prochaine étape à la fois.</p><a href="#nouveau-dossier" class="primary-button">Décrire ma première situation <span>→</span></a>
     </section>
   </main>
   <footer><a class="brand" href="#"><span class="brand-mark">c.</span><span>CLAIR</span></a><span>Votre copilote du quotidien.</span><span>© 2026 CLAIR · Prototype en construction</span></footer>
