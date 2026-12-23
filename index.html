@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="CLAIR vous aide à comprendre vos problèmes du quotidien, identifier vos options et trouver le bon interlocuteur.">
+  <title>CLAIR — Un problème ? On vous aide à y voir clair.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CLAIR, accueil"><span class="brand-mark">c.</span><span>CLAIR</span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#domaines">Les domaines</a>
+    </nav>
+    <a class="top-cta" href="#assistant">Poser une question <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> LE BON REPÈRE, AU BON MOMENT</div>
+        <h1>Un problème ?<br><span>On vous aide à</span><br><em>y voir clair.</em></h1>
+        <p class="hero-lead">Un courrier incompréhensible, un souci au travail, un litige avec votre assurance… Expliquez-nous ce qui vous arrive. On vous aide à comprendre la situation et à trouver la prochaine étape.</p>
+        <a class="primary-button" href="#assistant">Décrire mon problème <span>→</span></a>
+        <div class="trust-note"><span class="shield">✓</span> Des explications claires. Des démarches concrètes. Sans jugement.</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration d'un accompagnement étape par étape">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-core"><span class="core-star">✳</span><strong>CLAIR</strong><small>On fait le point.</small></div>
+        <div class="float-card card-top"><span class="mini-icon mint">✓</span><div><b>Comprendre</b><small>Ce qui se passe</small></div></div>
+        <div class="float-card card-right"><span class="mini-icon lavender">↗</span><div><b>Avancer</b><small>La bonne démarche</small></div></div>
+        <div class="float-card card-bottom"><span class="mini-icon peach">◎</span><div><b>S'orienter</b><small>Le bon interlocuteur</small></div></div>
+        <span class="spark spark-a">✳</span><span class="spark spark-b">·</span><span class="spark spark-c">✧</span>
+      </div>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+      <div class="section-kicker">ON COMMENCE ICI</div>
+      <div class="assistant-heading">
+        <div><h2>Qu'est-ce qui vous arrive ?</h2><p>Quelques mots suffisent. Vous pourrez préciser ensuite.</p></div>
+        <span class="step-tag">01 <i>/ 03</i></span>
+      </div>
+      <div class="assistant-panel">
+        <div class="assistant-intro"><div class="assistant-avatar">c.</div><div><b>Votre espace CLAIR</b><small>Je suis là pour vous guider.</small></div><span class="online-dot"></span></div>
+        <label class="sr-only" for="problem">Décrivez votre problème</label>
+        <textarea id="problem" rows="3" placeholder="Ex. : Mon propriétaire ne veut pas me rendre ma caution…"></textarea>
+        <div class="input-bottom"><span>Ne partagez pas de données sensibles (mot de passe, coordonnées bancaires…).</span><button id="send" class="send-button">Analyser ma situation <span>→</span></button></div>
+        <div id="response" class="response" aria-live="polite" hidden></div>
+      </div>
+      <div class="quick-label">OU CHOISISSEZ UN DOMAINE</div>
+      <div class="quick-domains">
+        <button class="domain-chip" data-topic="Logement"><span>⌂</span> Logement</button>
+        <button class="domain-chip" data-topic="Travail"><span>▤</span> Travail</button>
+        <button class="domain-chip" data-topic="Banque"><span>◈</span> Banque</button>
+        <button class="domain-chip" data-topic="Assurance"><span>◇</span> Assurance</button>
+        <button class="domain-chip" data-topic="Administratif"><span>▧</span> Administratif</button>
+        <button class="domain-chip" data-topic="Consommation"><span>◎</span> Consommation</button>
+      </div>
+    </section>
+
+    <section class="how-section" id="comment">
+      <div class="section-kicker">SIMPLE COMME BONJOUR</div>
+      <h2>Trois étapes pour<br>reprendre la main.</h2>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-illustration lilac">✎</div><h3>Vous expliquez</h3><p>Racontez la situation avec vos mots ou partagez les éléments utiles, sans jargon.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-illustration green">⌕</div><h3>On fait le point</h3><p>CLAIR vous aide à comprendre les enjeux, les délais éventuels et les options possibles.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-illustration orange">➜</div><h3>Vous avancez</h3><p>Vous repartez avec des prochaines étapes et les bons interlocuteurs à contacter.</p></article>
+      </div>
+    </section>
+
+    <section class="domains-section" id="domaines">
+      <div><div class="section-kicker">TOUS LES JOURS, DES SITUATIONS CONCRÈTES</div><h2>Un peu plus de clarté,<br>dans tous les domaines.</h2></div>
+      <p>La vie quotidienne soulève parfois des questions compliquées. CLAIR vous aide à trouver le bon point de départ.</p>
+      <div class="domain-grid">
+        <button data-topic="Logement" class="domain-tile"><span>⌂</span><b>Logement</b><small>Bail, loyer, caution, voisinage</small><i>↗</i></button>
+        <button data-topic="Travail" class="domain-tile"><span>▤</span><b>Travail</b><small>Contrat, salaire, horaires, rupture</small><i>↗</i></button>
+        <button data-topic="Banque" class="domain-tile"><span>◈</span><b>Banque</b><small>Compte, frais, paiement, crédit</small><i>↗</i></button>
+        <button data-topic="Assurance" class="domain-tile"><span>◇</span><b>Assurance</b><small>Sinistre, indemnisation, résiliation</small><i>↗</i></button>
+        <button data-topic="Administratif" class="domain-tile"><span>▧</span><b>Administratif</b><small>Courriers, droits, démarches</small><i>↗</i></button>
+        <button data-topic="Consommation" class="domain-tile"><span>◎</span><b>Consommation</b><small>Achat, livraison, abonnement, litige</small><i>↗</i></button>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-symbol">✳</div><h2>Vous n'avez pas à<br>tout démêler seul.</h2><p>Commencez par nous raconter. On avance étape par étape.</p><a href="#assistant" class="primary-button">Faire le premier pas <span>→</span></a>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">c.</span><span>CLAIR</span></a><span>Comprenez. Décidez. Avancez.</span><span>© 2026 CLAIR · Prototype en construction</span></footer>
+</body>
+</html>
