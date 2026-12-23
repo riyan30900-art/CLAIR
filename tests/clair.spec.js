@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const fs = require("node:fs/promises");
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -105,4 +106,27 @@ test("les prochaines étapes regroupent les tâches de tous les dossiers", async
   await expect(page.locator("#task-count")).toHaveText("5 étapes");
   await firstTask.locator('input[type="checkbox"]').check();
   await expect(page.locator("#task-count")).toHaveText("4 étapes");
+});
+
+
+test("la tâche globale ouvre le bon dossier et Échap ferme sa fenêtre", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Suivre une facture contestée.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await page.locator("[data-open-task]").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: /Suivre une facture contestée/i })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+});
+
+test("l'interface ne déborde pas sur un écran de 320 pixels", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Préparer une démarche.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    page: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.page).toBeLessThanOrEqual(dimensions.viewport);
 });
