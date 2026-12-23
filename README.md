@@ -8,7 +8,7 @@ CLAIR est un projet d'assistant grand public qui aide à comprendre les problèm
 
 ## État du projet
 
-Le dépôt contient actuellement un prototype front-end responsive, sans serveur ni IA connectée. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
+Le dépôt contient actuellement un prototype front-end responsive, sans serveur ni IA connectée. Un parcours guidé de démonstration aide désormais les personnes qui ne savent pas comment formuler leur problème. Il couvre six domaines de démonstration : logement, travail, banque, assurance, administratif et consommation.
 
 Le projet est en phase de cadrage et de construction. Une première base documentaire est désormais créée avec trois fiches de travail (logement, travail et consommation), toutes au statut « brouillon documenté ». Le site reste un prototype : aucune IA n'est encore connectée et il n'est pas prêt pour un lancement public.
 
@@ -20,7 +20,7 @@ Le projet est en phase de cadrage et de construction. Une première base documen
 - [Feuille de route technique](TECHNICAL_ROADMAP.md) — étapes d'architecture et décisions encore ouvertes.
 - [Plan de tests](TEST_PLAN.md) — scénarios et critères d'acceptation.
 - [Catalogue des sources](SOURCES_CATALOG.md) — premières sources institutionnelles par domaine.
-- [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).
+- [Modèle de connaissances et IA](KNOWLEDGE_MODEL.md) — fonctionnement de la recherche documentaire (RAG).\n- [Dialogue guidé](GUIDED_DIALOGUE.md) — aide à la formulation des problèmes difficiles à expliquer.
 - [Base de connaissances](knowledge/README.md) — organisation et règles éditoriales des fiches pratiques.
 
 ### Premières fiches documentaires
