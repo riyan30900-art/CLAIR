@@ -75,3 +75,23 @@ test("le parcours de création reste utilisable sur un petit écran", async ({ p
   await page.getByRole("button", { name: /Créer mon dossier/i }).click();
   await expect(page.locator(".dossier-card")).toHaveCount(1);
 });
+
+test("un utilisateur peut exporter un dossier lisible", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Préparer un courrier de résiliation.");
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  await page.locator(".dossier-card").getByRole("button", { name: /Ouvrir le dossier/i }).click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Exporter mon dossier/i }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^clair-dossier-.*\.txt$/);
+});
+
+test("désactiver le stockage supprime la copie locale après confirmation", async ({ page }) => {
+  await page.getByLabel(/Racontez-nous ce qui se passe/i).fill("Suivre une démarche.");
+  await page.getByLabel(/Enregistrer ce dossier sur cet appareil/i).check();
+  await page.getByRole("button", { name: /Créer mon dossier/i }).click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByLabel(/Enregistrer ce dossier sur cet appareil/i).uncheck();
+  expect(await page.evaluate(() => localStorage.getItem("clair.dossiers.v1"))).toBeNull();
+  await expect(page.locator("#creation-feedback")).toContainText(/enregistrement est désactivé/i);
+});
