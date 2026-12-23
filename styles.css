@@ -147,3 +147,8 @@
 .task-overview-meta>span{font-size:11px;color:#8b978e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .task-overview-meta button{flex:0 0 auto}
 @media(max-width:760px){.tasks-overview-section{padding:42px 18px}.task-overview-list{grid-template-columns:1fr}}
+
+
+/* Les contrôles facultatifs masqués restent réellement hors du parcours visuel. */
+[hidden]{display:none!important}
+.help-explain{display:inline-flex;margin:0 0 8px;padding:7px 0;color:#55785e;background:transparent;border:0;text-decoration:underline;cursor:pointer}
