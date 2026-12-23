@@ -6,6 +6,15 @@
 
 Promesse : comprendre une situation, transformer le problème en plan d'action, préparer les démarches et garder le fil jusqu'à la prochaine étape.
 
+## Principes de conception
+
+- L'accueil est centré sur le récit libre, pas sur la création d'un dossier administratif.
+- L'utilisateur n'a pas à choisir un domaine, un niveau de priorité ou un titre avant de commencer.
+- Une « situation » est le modèle métier ; le dossier est seulement son espace de suivi persistant si l'utilisateur le souhaite.
+- Les étapes doivent venir d'une analyse justifiée ou être explicitement présentées comme des repères génériques. Pas de fausse personnalisation.
+- L'assistant distingue toujours ce qu'il sait, ce qu'il suppose, ce qu'il doit vérifier et ce qu'il ignore.
+- Toute action ayant un effet extérieur est préparée, prévisualisée puis confirmée par l'utilisateur.
+
 ## Architecture fonctionnelle
 
 ### 1. Comprendre
