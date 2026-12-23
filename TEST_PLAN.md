@@ -11,16 +11,21 @@ npx playwright install chromium
 npm test
 ```
 
-Scénarios couverts dans `tests/clair.spec.js` :
-- affichage de la promesse et du formulaire principal ;
-- création d'un dossier et suivi d'une tâche ;
+Scénarios automatisés :
+- promesse du prototype, limites affichées et formulaire libre ;
+- création d'une situation sans titre obligatoire ;
+- ouverture d'une situation et suivi d'une étape ;
 - conservation temporaire par défaut ;
 - persistance après consentement explicite ;
 - affichage du texte utilisateur sans exécution de HTML ;
 - suppression après confirmation ;
-- export d'un dossier en texte ;
+- export d'une situation en texte UTF-8 ;
 - désactivation du stockage et suppression de la copie locale ;
-- création d'un dossier sur petit écran.
+- regroupement des prochaines étapes de toutes les situations ;
+- ouverture du bon espace depuis une étape globale ;
+- fermeture de la fenêtre avec Échap ;
+- création sur petit écran et absence de débordement à 320 px ;
+- aide à la formulation pour les personnes qui ne savent pas comment expliquer leur situation.
 
 Les tests sont prévus sur Chromium desktop et sur un profil mobile émulé. Un test vert ne remplace pas un essai sur de vrais appareils et navigateurs.
 
@@ -30,9 +35,10 @@ Les tests sont prévus sur Chromium desktop et sur un profil mobile émulé. Un 
 - une personne qui utilise un téléphone de petit format ;
 - une personne qui ne sait pas dans quelle catégorie classer son problème ;
 - une personne qui écrit un récit long, désordonné ou avec des fautes ;
-- une personne qui veut conserver ses dossiers sur un appareil partagé ;
+- une personne qui veut conserver ses situations sur un appareil partagé ;
 - une personne qui veut supprimer ou exporter ses informations ;
-- une personne qui utilise un lecteur d'écran ou le zoom du navigateur.
+- une personne qui utilise un lecteur d'écran ou le zoom du navigateur ;
+- une personne qui ne souhaite pas créer de compte ni conserver ses informations.
 
 ## 3. Scénarios de situations réelles
 
@@ -101,7 +107,8 @@ Le prototype actuel :
 - n'utilise pas d'IA conversationnelle ;
 - ne recherche pas automatiquement sur Internet ;
 - ne réalise aucune démarche externe ;
-- ne synchronise pas les dossiers entre appareils ;
-- crée des listes de tâches génériques qui doivent être adaptées par l'utilisateur.
+- ne synchronise pas les situations entre appareils ;
+- crée deux étapes génériques, modifiables par l'utilisateur ;
+- ne propose pas encore de recommandation personnalisée.
 
 Il ne doit pas être présenté comme un assistant capable de résoudre seul une situation. Les fonctions futures seront livrées seulement après tests et validation.
