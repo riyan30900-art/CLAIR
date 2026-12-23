@@ -158,7 +158,8 @@ function showChoices(title, help, options, callback) {
   const skip = document.createElement("button");
   skip.type = "button"; skip.className = "text-button"; skip.textContent = "Je ne sais pas / passer";
   skip.addEventListener("click", () => { guidedBox.hidden = true; callback("Je ne sais pas"); });
-  guidedBox.append(heading,note,choices,skip);\n  addNavigationControls(guidedBox);
+  guidedBox.append(heading,note,choices,skip);
+  addNavigationControls(guidedBox);
 }
 function showFreeQuestion(title, help, callback) {
   guidedBox.replaceChildren(); guidedBox.hidden = false;
@@ -170,7 +171,8 @@ function showFreeQuestion(title, help, callback) {
   next.addEventListener("click", () => { const value = area.value.trim(); if (!value) { area.focus(); return; } guidedBox.hidden = true; callback(value); });
   const skip = document.createElement("button"); skip.type = "button"; skip.className = "text-button"; skip.textContent = "Je ne sais pas / passer";
   skip.addEventListener("click", () => { guidedBox.hidden = true; callback("Je ne sais pas"); });
-  guidedBox.append(heading,note,area,next,skip);\n  addNavigationControls(guidedBox);
+  guidedBox.append(heading,note,area,next,skip);
+  addNavigationControls(guidedBox);
 }
 function isUrgent(text) {
   return /(danger immédiat|me menace|violence|frappe|agression|suicide|me faire du mal|urgence médicale|expulsion demain|expulsé demain|coupure aujourd'hui|fraude en cours|carte utilisée maintenant)/i.test(text);
